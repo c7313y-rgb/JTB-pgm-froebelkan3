@@ -140,7 +140,7 @@ window.TEACHER = (() => {
           </ul>
         </section>`).join('')}
       </div>
-      <p class="small muted" style="margin-top:14px">出典：『みんなの相棒！生成ＡＩ』①②（監修：安藤昇／フレーベル館）より要約・画像引用。</p>`;
+      <p class="small muted" style="margin-top:14px">出典：『みんなの相棒！生成ＡＩ』①②（フレーベル館）より要約・画像引用。</p>`;
     $$('[data-open]').forEach(cb => cb.onchange = async () => {
       const set = new Set(T.open); cb.checked ? set.add(cb.dataset.open) : set.delete(cb.dataset.open);
       const order = C.units.map(u => u.id).filter(id => set.has(id));
