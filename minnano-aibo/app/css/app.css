@@ -314,3 +314,7 @@ td.num,th.num{text-align:center}
 .id-guide th,.id-guide td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
 .id-guide code{font-weight:900;background:var(--sun-l);padding:1px 6px;border-radius:6px;white-space:nowrap}
 .id-guide ul{padding-left:1.2em}
+.method.c{border-color:var(--coral);background:linear-gradient(180deg,#fff,var(--coral-l))}
+.method h3 .chip{font-size:12px;vertical-align:middle}
+.result-card.fresh{box-shadow:0 0 0 4px var(--sun);animation:fresh 1.2s ease 2}
+@keyframes fresh{50%{box-shadow:0 0 0 10px var(--sun-l)}}

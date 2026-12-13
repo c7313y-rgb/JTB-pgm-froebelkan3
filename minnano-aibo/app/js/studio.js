@@ -31,6 +31,8 @@ window.STUDIO = (() => {
     let work = id === 'new' ? { id: null, title: '', status: 'draft', form: { output: 'text', conds: [], images: [] }, results: [], log: [] } : await S.call('get_work', { id });
     const f = work.form; f.conds = f.conds || []; f.images = f.images || [];
     let step = work.results.length ? 4 : 1;
+    const canDirect = !isT && !S.live;   // 体験モードの生徒：このPCのGeminiに直接送る
+    let viaWeb = false, fresh = null;    // viaWeb：Gemini（Web）を開いた直後／fresh：いま届いた回答の時刻
     const back = isT ? '#/t/studio' : '#/studio';
 
     async function persist(action, extra = {}) {
@@ -42,6 +44,24 @@ window.STUDIO = (() => {
     }
     async function refresh() { const r = await S.call('get_work', { id: work.id }); work = r; Object.assign(f, r.form); return r; }
 
+    // このPCのGeminiとつなぐ（体験モード：APIキーはこのブラウザにだけ保存）
+    function connect() {
+      return new Promise(res => {
+        let ok = false;
+        const m = modal('このPCのGeminiとつなぐ', `<div class="stack">
+          <p class="small">あなたのGoogleアカウントで <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio（APIキーの作成ページ）</a> を開き、「APIキーを作成」→ できたキーをコピーして下に貼り付けます。</p>
+          <label class="field"><span>Gemini APIキー</span><input type="password" id="ckey" placeholder="AIza…" autocomplete="off"></label>
+          <p class="small muted">キーはこのPCのブラウザにだけ保存され、サーバーには送りません（先生の「チラシ制作AIスタジオ」タブの設定と共通）。共用PCでは使い終わったら先生の画面の「キーを消す」で消してください。</p>
+          <div class="row end"><button class="btn ghost" data-close>やめる</button><button class="btn mint" id="ctest">接続テストしてつなぐ</button></div></div>`, { onClose: () => res(ok) });
+        window.AIBO_IDS?.attachPw(m.el.querySelector('#ckey'));
+        m.el.querySelector('#ctest').onclick = async e => {
+          const key = m.el.querySelector('#ckey').value.trim(); if (!key) return toast('APIキーを貼り付けてください。', true);
+          busy(e.target, true, 'テスト中…');
+          try { const r = await G.test(key); ok = true; toast(`つながりました（${r.textModel}）。`); m.close(); }
+          catch (er) { APP.fail(er); busy(e.target, false); }
+        };
+      });
+    }
     function stepsBar() {
       const names = ['① 素材', '② お願い', '③ Geminiへ', '④ チェック'];
       return `<div class="studio-steps" role="tablist">${names.map((n, i) => `<button role="tab" data-step="${i + 1}" ${step === i + 1 ? 'aria-current="step"' : ''} class="${i + 1 < step ? 'done' : ''}">${n}</button>`).join('')}</div>`;
@@ -108,21 +128,51 @@ window.STUDIO = (() => {
       const text = G.frame(f, level);
       const canWeb = isT || room.settings?.geminiWeb;
       const canApi = isT && G.ready();
+      const gs = G.get(), directApi = canDirect && G.ready() && gs.models.length;
       p.innerHTML = `<section class="card stack">
         <h2>③ Geminiへ送ろう</h2>
         <p class="small muted">これが Gemini に読みこませる <b>定型フォーム</b> だよ。${f.images.length ? `写真 ${f.images.length}枚もいっしょに送ります（方法Bのとき）。` : ''}</p>
         <div class="frame" id="frame">${esc(text)}</div>
-        <div class="grid g2">
+        <div class="grid ${canDirect ? 'g3' : 'g2'}">
           ${isT ? `<div class="method b stack"><h3>🤖 自動で生成（APIキー）</h3>
               ${canApi ? `<p class="small">この端末に設定した学校のGeminiで、すぐに生成します。</p><button class="btn mint" id="gen">Geminiで生成する</button>` : `<p class="small">先生の端末でAPIキーを設定すると使えます。</p><a class="btn ghost" href="#/t/studio">接続設定へ</a>`}</div>`
           : `<div class="method b stack"><h3>📨 先生に送る</h3><p class="small">先生の画面から学校のGeminiで生成してもらうよ。できたら、この画面に自動で表示されるよ。</p>
               <button class="btn mint" id="send">${work.status === 'sent' ? '✓ 送ったよ（待っています…）' : '先生に送る'}</button></div>`}
           ${canWeb ? `<div class="method a stack"><h3>✨ 自分でGeminiを開く</h3><p class="small">学校のアカウントでGeminiを開いて、フォームを貼り付けて送信。できた答えを④で保存しよう。</p>
               <button class="btn" id="web">フォームをコピーしてGeminiを開く</button></div>` : ''}
+          ${canDirect ? `<div class="method c stack"><h3>🚀 Geminiに直接送る <span class="chip demo">体験モード</span></h3>
+              ${directApi ? `<p class="small">このPCのGeminiに、そのまま送って生成するよ。できた答えは<b>④に自動で表示</b>されるよ。</p>
+                <p class="small muted">● このPCのGeminiとつながっています（${esc(f.output === 'text' ? gs.textModel : (gs.imageModel || '画像モデルなし'))}）</p>`
+              : `<p class="small">あなたのGemini（gemini.google.com）が開いて、お願いの文がコピーされるよ。貼り付けて送信 → 答えをコピー → ここにもどって<b>④で「答えを取り込む」</b>。</p>
+                <p class="small muted">ボタン1つで④に自動表示したいときは <button type="button" class="link-btn small" data-connect>このPCのGeminiとつなぐ（APIキー）</button></p>`}
+              <button class="btn coral" id="direct">Geminiに直接送る</button></div>` : ''}
         </div>
+        <div class="note mint small" id="genwait" hidden><span class="spinner dark"></span>　Geminiが考えているよ…（数十秒かかることがあります）</div>
         <div class="row between"><button class="btn ghost" data-back>← ②へ</button><button class="btn ghost" id="to4">④ 回答を保存・チェックする →</button></div></section>`;
       $('[data-back]').onclick = () => { step = 2; draw(); };
       $('#to4').onclick = () => { step = 4; draw(); };
+      $('[data-connect]')?.addEventListener('click', async () => { if (await connect()) s3(p); });
+      $('#direct')?.addEventListener('click', async e => {
+        if (G.ready() && G.get().models.length) return directApiSend(e.target);
+        // APIキーがないとき：あなたのGemini（Web）を開いて、お願いの文をコピー
+        await UI.copy(text); G.openWeb(); viaWeb = true;
+        try { await persist('Geminiに直接送る（Geminiを開いた）', { detail: 'gemini.google.com' }); } catch (er) { APP.fail(er); }
+        step = 4; draw();
+        modal('Geminiで送信しよう', `<ol class="stack"><li>開いたGeminiの入力欄に<b>貼り付け</b>（Ctrl+V／長おし→ペースト）して送信</li>
+          <li>答えが出たら、答えの下の<b>「コピー」</b>をおす（画像は右クリック→「画像をコピー」）</li>
+          <li>このタブにもどって<b>「📋 Geminiの答えを取り込む」</b>をおす → ④に表示されるよ</li></ol>
+          <div class="row end"><button class="btn sun" data-close>わかった</button></div>`);
+      });
+      async function directApiSend(btn) {
+        busy(btn, true, '生成中…'); $('#genwait').hidden = false;
+        try {
+          const r = await G.generate(f, level);
+          await persist('Geminiに直接送った（体験モード）');
+          const w2 = await S.call('add_result', { workId: work.id, text: r.text, image: r.image, by: 'Gemini（このPC・' + r.model + '）' });
+          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null;
+          UI.confetti(40); toast('Geminiの答えがとどいたよ！'); step = 4; draw();
+        } catch (er) { APP.fail(er); busy(btn, false); const gw = $('#genwait'); if (gw) gw.hidden = true; }
+      }
       $('#web')?.addEventListener('click', async () => { await UI.copy(text); G.openWeb(); await persist('フォームをコピーしてGeminiを開いた', { detail: 'Gemini Web' });
         modal('Geminiで貼り付けよう', `<ol class="stack"><li>開いたGeminiの入力欄を長おし（またはCtrl+V）して<b>貼り付け</b></li><li>送信して、答えが出るのを待つ</li><li>答えの文章をコピー、画像は長おしして保存</li><li>このアプリにもどって<b>④</b>で保存しよう</li></ol><div class="row end"><button class="btn sun" data-close id="go4">④へすすむ</button></div>`);
         $('#go4').onclick = () => { step = 4; draw(); }; });
@@ -144,12 +194,14 @@ window.STUDIO = (() => {
       p.innerHTML = `<section class="card stack">
         <h2>④ 回答ストレージ　—　チェック＆トライ</h2>
         ${work.status === 'sent' ? `<div class="note mint"><span class="spinner dark"></span>　先生がGeminiで生成しているよ。できたら、ここに自動で表示されるよ。</div>` : ''}
-        ${isT || room.settings?.geminiWeb ? `<details class="card flat" ${res.length ? '' : 'open'}><summary><b>Geminiの答えを自分で保存する</b>（方法A：Geminiで作ったとき）</summary>
+        ${isT || room.settings?.geminiWeb || canDirect ? `<div class="row"><button class="btn ${viaWeb ? 'sun big' : 'ghost'}" id="clip">📋 Geminiの答えを取り込む</button>
+            <span class="small muted">Geminiで答えの「コピー」をおしてから、このボタンをおしてね（文章・画像）。</span></div>
+          <details class="card flat" ${res.length || viaWeb ? '' : 'open'}><summary><b>Geminiの答えを自分で保存する</b>（貼り付け・画像をえらぶ）</summary>
           <div class="stack" style="margin-top:10px"><label class="field"><span>答えの文章（貼り付け）</span><textarea id="pasteText" maxlength="8000" placeholder="Geminiの答えをコピーして貼り付けよう"></textarea></label>
             <label class="btn ghost" style="width:max-content">🖼 できた画像をえらぶ<input type="file" accept="image/*" id="pasteImg" hidden></label><div class="thumbs" id="pasteThumb"></div>
             <button class="btn" id="savePaste">回答ストレージに保存</button></div></details>` : ''}
-        ${res.length ? res.map((r, i) => `<div class="result-card ${okIdx === r.at ? 'bd-r' : ''}" style="${okIdx === r.at ? 'border-width:3px' : ''}">
-            <div class="row between"><b>回答 ${res.length - i}</b><span class="small muted">${esc(r.by || '')}　${UI.dt(r.at)}</span></div>
+        ${res.length ? res.map((r, i) => `<div class="result-card ${okIdx === r.at ? 'bd-r' : ''} ${fresh === r.at ? 'fresh' : ''}" style="${okIdx === r.at ? 'border-width:3px' : ''}">
+            <div class="row between"><b>回答 ${res.length - i}${fresh === r.at ? '　<span class="pill gen">NEW いまとどいた答え</span>' : ''}</b><span class="small muted">${esc(r.by || '')}　${UI.dt(r.at)}</span></div>
             ${r.image ? `<img src="${esc(r.image)}" alt="Geminiがつくった画像">` : ''}${r.text ? `<div class="txt">${esc(r.text)}</div>` : ''}
             <div class="row end" style="margin-top:8px">${r.image ? `<a class="btn ghost small" href="${esc(r.image)}" download="chirashi-${res.length - i}.jpg">画像を保存</a>` : ''}
               ${r.text ? `<button class="btn ghost small" data-copytxt="${i}">文章をコピー</button>` : ''}
@@ -170,6 +222,14 @@ window.STUDIO = (() => {
         try { if (!work.id) await persist('作品をつくった'); await S.call('add_result', { workId: work.id, text, image: pasteImg, by: 'Gemini（自分で貼り付け）' }); await refresh(); toast('回答ストレージに保存したよ！'); draw(); }
         catch (er) { APP.fail(er); busy(e.target, false); }
       };
+      $('#clip')?.addEventListener('click', async e => {
+        busy(e.target, true, '取り込み中…');
+        try { const c = await G.fromClipboard(); if (!work.id) await persist('作品をつくった');
+          const w2 = await S.call('add_result', { workId: work.id, text: c.text, image: c.image, by: 'Gemini（gemini.google.com から取り込み）' });
+          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; viaWeb = false; UI.confetti(40); toast('Geminiの答えを取り込んだよ！'); draw(); }
+        catch (er) { APP.fail(er); busy(e.target, false); }
+      });
+      if (fresh) setTimeout(() => $('.result-card.fresh')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
       $$('[data-copytxt]').forEach(b => b.onclick = () => UI.copy(res[+b.dataset.copytxt].text));
       $$('[data-pick]').forEach(b => b.onclick = async () => { f.finalAt = b.dataset.pick; await persist('チェックする回答をえらんだ'); draw(); });
       $$('[data-chk]').forEach(cb => cb.onchange = async () => { f.checks = C.studio.checks.map((_, i) => $(`[data-chk="${i}"]`).checked); await persist('完成チェックを更新'); });

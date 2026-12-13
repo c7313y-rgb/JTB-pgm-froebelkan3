@@ -59,7 +59,10 @@ window.GEMINI = (() => {
     const models = (v.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent')).map(m => m.name.replace(/^models\//, ''));
     if (!models.length) throw new Error('このキーで使えるモデルが見つかりませんでした。');
     const s = get();
-    const pick = (want, re) => models.includes(want) ? want : (models.find(m => re.test(m) && !/preview|exp|tts|live|embedding|audio/.test(m)) || models.find(m => re.test(m)) || '');
+    // いちばん新しい版を選ぶ（例：gemini-2.5-flash より gemini-3.5-flash）
+    const ver = m => { const v = /(\d+(?:\.\d+)?)/.exec(m); return v ? parseFloat(v[1]) : 0; };
+    const newest = list => list.sort((a, b) => ver(b) - ver(a))[0];
+    const pick = (want, re) => models.includes(want) ? want : (newest(models.filter(m => re.test(m) && !/preview|exp|tts|live|embedding|audio|lite/.test(m))) || newest(models.filter(m => re.test(m))) || '');
     const textModel = pick(s.textModel, /^gemini-[\d.]+-flash$/) || pick(s.textModel, /flash/);
     const imageModel = pick(s.imageModel, /image/);
     set({ key, models, textModel, imageModel });
@@ -118,5 +121,24 @@ window.GEMINI = (() => {
       <p class="small muted">参考：Gemini は Google Workspace for Education のすべての年齢の利用者が使える中核サービスとして提供されています（管理者がONにしている場合）。</p>
     </div>`;
   }
-  return { get, set, clear, ready, frame, test, generate, guide, openWeb: () => window.open('https://gemini.google.com/app', '_blank', 'noopener') };
+  const WEB = 'https://gemini.google.com/app';
+  // クリップボードから Gemini の答え（文章・画像）を取り出す
+  async function fromClipboard() {
+    let text = '', image = null;
+    try {
+      if (navigator.clipboard?.read) {
+        for (const item of await navigator.clipboard.read()) {
+          const imgType = item.types.find(t => /^image\//.test(t));
+          if (imgType && !image) { const b = await item.getType(imgType); image = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); image = await shrink(image); }
+          if (item.types.includes('text/plain') && !text) text = await (await item.getType('text/plain')).text();
+        }
+      } else if (navigator.clipboard?.readText) text = await navigator.clipboard.readText();
+    } catch (e) {
+      try { text = await navigator.clipboard.readText(); } catch { throw new Error('クリップボードを読みとれませんでした。ブラウザの「クリップボードへのアクセス」を許可するか、下の欄に貼り付けてください。'); }
+    }
+    text = (text || '').trim();
+    if (!text && !image) throw new Error('クリップボードが空です。Geminiの答えの下にある「コピー」をおしてから、もう一度ためしてください。');
+    return { text, image };
+  }
+  return { get, set, clear, ready, frame, test, generate, guide, fromClipboard, webUrl: WEB, openWeb: () => window.open(WEB, '_blank', 'noopener') };
 })();

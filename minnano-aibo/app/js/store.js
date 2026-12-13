@@ -64,7 +64,12 @@ window.AIBO_STORE = (() => {
     ? 'クラスコードが見つかりません。先生に確かめてね。（体験モードでは、先生と同じ端末・同じブラウザで発行したクラスにだけ参加できます）'
     : 'クラスコードが見つかりません。先生に確かめてね。');
   async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-  function tx(fn) { const db = load() || blank(); const r = fn(db); localStorage.setItem(DB_KEY, JSON.stringify(db)); return r; }
+  function tx(fn) {
+    const db = load() || blank(); const r = fn(db);
+    try { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
+    catch { fail('この端末の保存できる量をこえました（画像が多いため）。古い作品の画像を減らすか、はじめの画面の「体験データを消す」で整理してください。'); }
+    return r;
+  }
   function me(db) { const w = who.get(); if (!w) fail('ログインが必要です。'); return w; }
   function teacherJson(db, t) {
     const s = db.schools[t.schoolId];
