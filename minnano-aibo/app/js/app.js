@@ -6,7 +6,7 @@
     timers: [],
     every(ms, fn) { const id = setInterval(() => { if (!document.hidden) fn(); }, ms); this.timers.push(id); return id; },
     resetTimers() { this.timers.forEach(clearInterval); this.timers = []; },
-    leave() { this.timers.forEach(clearInterval); this.timers = []; (this.cleanup || []).forEach(f => f()); this.cleanup = []; },
+    leave() { document.querySelectorAll('.modal-bg').forEach(m => m.remove()); this.timers.forEach(clearInterval); this.timers = []; (this.cleanup || []).forEach(f => f()); this.cleanup = []; },
     go(path) { location.hash = '#/' + path; },
     who: () => S.who.get(),
     async logout() {
