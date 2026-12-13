@@ -168,9 +168,9 @@ window.STUDIO = (() => {
         try {
           const r = await G.generate(f, level);
           await persist('Geminiに直接送った（体験モード）');
-          const w2 = await S.call('add_result', { workId: work.id, text: r.text, image: r.image, by: 'Gemini（このPC・' + r.model + '）' });
+          const w2 = await S.call('add_result', { workId: work.id, text: r.text, image: r.image, by: G.label(r, 'このPC') });
           await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null;
-          UI.confetti(40); toast('Geminiの答えがとどいたよ！'); step = 4; draw();
+          UI.confetti(40); toast(r.note ? `${r.note}、Geminiの文章からチラシ画像をつくったよ！` : 'Geminiのチラシがとどいたよ！'); step = 4; draw();
         } catch (er) { APP.fail(er); busy(btn, false); const gw = $('#genwait'); if (gw) gw.hidden = true; }
       }
       $('#web')?.addEventListener('click', async () => { await UI.copy(text); G.openWeb(); await persist('フォームをコピーしてGeminiを開いた', { detail: 'Gemini Web' });
@@ -181,8 +181,8 @@ window.STUDIO = (() => {
         busy(e.target, true); try { await persist('先生に送った', { status: 'sent' }); work.status = 'sent'; UI.confetti(30); toast('先生に送ったよ！できるまで少し待ってね。'); step = 4; draw(); } catch (er) { APP.fail(er); busy(e.target, false); } });
       $('#gen')?.addEventListener('click', async e => {
         busy(e.target, true, '生成中…（数十秒かかることがあります）');
-        try { const r = await G.generate(f, level); await S.call('add_result', { workId: (await persist('Geminiで生成（先生の端末）')).id, text: r.text, image: r.image, by: 'Gemini API（' + r.model + '）' });
-          await refresh(); UI.confetti(40); step = 4; draw(); }
+        try { const r = await G.generate(f, level); const w2 = await S.call('add_result', { workId: (await persist('Geminiで生成（先生の端末）')).id, text: r.text, image: r.image, by: G.label(r, '先生の端末') });
+          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; UI.confetti(40); if (r.note) toast(`${r.note}、Geminiの文章からチラシ画像をつくりました。`); step = 4; draw(); }
         catch (er) { APP.fail(er); busy(e.target, false); }
       });
     }
@@ -202,7 +202,7 @@ window.STUDIO = (() => {
             <button class="btn" id="savePaste">回答ストレージに保存</button></div></details>` : ''}
         ${res.length ? res.map((r, i) => `<div class="result-card ${okIdx === r.at ? 'bd-r' : ''} ${fresh === r.at ? 'fresh' : ''}" style="${okIdx === r.at ? 'border-width:3px' : ''}">
             <div class="row between"><b>回答 ${res.length - i}${fresh === r.at ? '　<span class="pill gen">NEW いまとどいた答え</span>' : ''}</b><span class="small muted">${esc(r.by || '')}　${UI.dt(r.at)}</span></div>
-            ${r.image ? `<img src="${esc(r.image)}" alt="Geminiがつくった画像">` : ''}${r.text ? `<div class="txt">${esc(r.text)}</div>` : ''}
+            ${r.image ? `<img src="${esc(r.image)}" alt="チラシの画像" data-zoom="${i}" title="クリックで大きく見る">` : `<div class="note sun small">この答えには画像がないよ。<button class="btn sun small" data-mkflyer="${i}">🖼 この答えでチラシ画像をつくる</button></div>`}${r.text ? `<div class="txt">${esc(r.text)}</div>` : ''}
             <div class="row end" style="margin-top:8px">${r.image ? `<a class="btn ghost small" href="${esc(r.image)}" download="chirashi-${res.length - i}.jpg">画像を保存</a>` : ''}
               ${r.text ? `<button class="btn ghost small" data-copytxt="${i}">文章をコピー</button>` : ''}
               <button class="btn sun small" data-pick="${esc(r.at)}">${okIdx === r.at ? '✓ これに決めた' : 'これをチェックする'}</button></div></div>`).join('') : UI.empty('まだ回答がないよ。③でGeminiに送ってみよう。')}
@@ -219,18 +219,29 @@ window.STUDIO = (() => {
       if ($('#savePaste')) $('#savePaste').onclick = async e => {
         const text = $('#pasteText').value.trim(); if (!text && !pasteImg) return toast('文章か画像を入れてね。', true);
         busy(e.target, true);
-        try { if (!work.id) await persist('作品をつくった'); await S.call('add_result', { workId: work.id, text, image: pasteImg, by: 'Gemini（自分で貼り付け）' }); await refresh(); toast('回答ストレージに保存したよ！'); draw(); }
+        try { if (!work.id) await persist('作品をつくった'); const image = pasteImg || (text ? await G.flyerFromText(text, f) : null);
+          const w2 = await S.call('add_result', { workId: work.id, text, image, by: 'Gemini（自分で貼り付け）' + (pasteImg ? '' : '｜チラシはアプリで組版') });
+          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; toast('回答ストレージに保存したよ！'); draw(); }
         catch (er) { APP.fail(er); busy(e.target, false); }
       };
       $('#clip')?.addEventListener('click', async e => {
         busy(e.target, true, '取り込み中…');
         try { const c = await G.fromClipboard(); if (!work.id) await persist('作品をつくった');
-          const w2 = await S.call('add_result', { workId: work.id, text: c.text, image: c.image, by: 'Gemini（gemini.google.com から取り込み）' });
+          const image = c.image || await G.flyerFromText(c.text, f);
+          const w2 = await S.call('add_result', { workId: work.id, text: c.text, image, by: 'Gemini（gemini.google.com から取り込み）' + (c.image ? '' : '｜チラシはアプリで組版') });
           await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; viaWeb = false; UI.confetti(40); toast('Geminiの答えを取り込んだよ！'); draw(); }
         catch (er) { APP.fail(er); busy(e.target, false); }
       });
       if (fresh) setTimeout(() => $('.result-card.fresh')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
       $$('[data-copytxt]').forEach(b => b.onclick = () => UI.copy(res[+b.dataset.copytxt].text));
+      $$('[data-zoom]').forEach(im => im.onclick = () => modal('チラシ', `<img src="${esc(im.src)}" alt="チラシの画像" style="width:100%;max-height:none">`, { wide: true }));
+      $$('[data-mkflyer]').forEach(b => b.onclick = async () => {
+        busy(b, true, 'つくっています…');
+        try { const r0 = res[+b.dataset.mkflyer]; const image = await G.flyerFromText(r0.text, f);
+          const w2 = await S.call('add_result', { workId: work.id, text: r0.text, image, by: (r0.by || 'Gemini') + '｜チラシはアプリで組版' });
+          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; toast('チラシ画像をつくったよ！'); draw(); }
+        catch (er) { APP.fail(er); busy(b, false); }
+      });
       $$('[data-pick]').forEach(b => b.onclick = async () => { f.finalAt = b.dataset.pick; await persist('チェックする回答をえらんだ'); draw(); });
       $$('[data-chk]').forEach(cb => cb.onchange = async () => { f.checks = C.studio.checks.map((_, i) => $(`[data-chk="${i}"]`).checked); await persist('完成チェックを更新'); });
       $('#retry')?.addEventListener('click', async () => { f.feedback = $('#fb').value.trim(); await persist('お願いを直してトライ', { status: 'draft', detail: f.feedback }); work.status = 'draft'; step = 2; draw(); toast('お願いを直そう。直したら③でもう一度送ってね。'); });
@@ -242,7 +253,8 @@ window.STUDIO = (() => {
           if (n < C.studio.checks.length) return toast(`完成チェックがあと${C.studio.checks.length - n}こ残っているよ。`, true);
           f.finalAt = final.at; await persist('「OK」で完成', { status: 'ok' }); work.status = 'ok'; UI.confetti(140); toast('完成！おめでとう 🏆'); draw();
         }
-        PRINT.flyer(work, final, isT ? '' : `${UI.seatLabel(w)} ${w.kana}`);
+        const out = final.image ? final : { ...final, image: await G.flyerFromText(final.text, f) };
+        PRINT.flyer(work, out, isT ? '' : `${UI.seatLabel(w)} ${w.kana}`);
       };
       // 先生の生成を待っている間は自動で確認
       if (work.status === 'sent' && work.id) APP.every(4000, async () => { try { const r = await S.call('get_work', { id: work.id }); if (r.results.length !== work.results.length || r.status !== work.status) { work = r; Object.assign(f, r.form); UI.confetti(40); toast('Geminiの答えがとどいたよ！'); draw(); } } catch { } });
@@ -292,7 +304,7 @@ window.STUDIO = (() => {
     async function gen(id, btn) {
       if (processing) return; processing = true; busy(btn, true, '生成中…');
       try { const full = await S.call('get_work', { id }); const r = await G.generate(full.form, t.level);
-        await S.call('add_result', { workId: id, text: r.text, image: r.image, by: 'Gemini API（' + r.model + '）' }); toast(`${name(full)} さんの作品を生成しました。`); }
+        await S.call('add_result', { workId: id, text: r.text, image: r.image, by: G.label(r, '先生の端末') }); toast(`${name(full)} さんのチラシを生成しました。`); }
       catch (er) { APP.fail(er); } finally { processing = false; await load(); }
     }
     async function load() {

@@ -223,7 +223,7 @@ td.num,th.num{text-align:center}
 .thumbs img{width:120px;height:90px;object-fit:cover;border-radius:12px;border:2px solid var(--line)}
 .thumbs button{position:absolute;right:-6px;top:-6px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ng);color:#fff;font-weight:900;cursor:pointer}
 .result-card{border:2px solid var(--line);border-radius:18px;padding:14px;background:#fff}
-.result-card img{border-radius:12px;margin:8px 0;max-height:520px;object-fit:contain;background:#f6f1e6}
+.result-card img{border-radius:12px;margin:8px auto;max-height:640px;object-fit:contain;background:#f6f1e6;display:block;cursor:zoom-in;box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .result-card .txt{white-space:pre-wrap;font-size:15px;max-height:360px;overflow:auto;background:#faf6ee;padding:10px;border-radius:10px}
 .checklist{display:grid;gap:8px}
 .checklist label{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:#fff;cursor:pointer;font-weight:700}
