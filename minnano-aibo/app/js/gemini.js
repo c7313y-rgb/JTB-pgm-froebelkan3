@@ -334,23 +334,53 @@ window.GEMINI = (() => {
   // 回答ストレージに残す「だれ・どのモデルで」の表示
   const label = (r, where) => `Gemini（${where}・${r.model}）${r.layout ? '｜チラシはアプリで組版' : ''}`;
   const WEB = 'https://gemini.google.com/app';
-  // クリップボードから Gemini の答え（文章・画像）を取り出す
-  async function fromClipboard() {
-    let text = '', image = null;
-    try {
-      if (navigator.clipboard?.read) {
-        for (const item of await navigator.clipboard.read()) {
-          const imgType = item.types.find(t => /^image\//.test(t));
-          if (imgType && !image) { const b = await item.getType(imgType); image = await new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result); fr.readAsDataURL(b); }); image = await shrink(image); }
-          if (item.types.includes('text/plain') && !text) text = await (await item.getType('text/plain')).text();
-        }
-      } else if (navigator.clipboard?.readText) text = await navigator.clipboard.readText();
-    } catch (e) {
-      try { text = await navigator.clipboard.readText(); } catch { throw new Error('クリップボードを読みとれませんでした。ブラウザの「クリップボードへのアクセス」を許可するか、下の欄に貼り付けてください。'); }
-    }
-    text = (text || '').trim();
-    if (!text && !image) throw new Error('クリップボードが空です。Geminiの答えの下にある「コピー」をおしてから、もう一度ためしてください。');
-    return { text, image };
+  // ---- Geminiの画面から、画像・文章をアプリに取りこむための部品 ----
+  const blobToDataUrl = b => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(b); });
+  // 画像ファイル（貼り付け・ドロップ・ダウンロードした画像）→ 保存用の画像
+  async function fileToImage(file) {
+    if (!file || !/^image\//.test(file.type)) throw new Error('画像ではないようです。');
+    return shrink(await blobToDataUrl(file));
   }
-  return { get, set, clear, ready, frame, test, generate, renderFlyer, flyerFromText, label, guide, fromClipboard, webUrl: WEB, openWeb: () => window.open(WEB, '_blank', 'noopener') };
+  // 画像のURL（Geminiの画面からドラッグしたとき等）→ 保存用の画像（取れないときは null）
+  async function urlToImage(url) {
+    if (!/^https?:|^data:image\//.test(url || '')) return null;
+    if (/^data:/.test(url)) return shrink(url);
+    try { const r = await fetch(url, { mode: 'cors', credentials: 'omit' }); if (!r.ok) return null; const b = await r.blob(); return /^image\//.test(b.type) ? shrink(await blobToDataUrl(b)) : null; }
+    catch { return null; }
+  }
+  const htmlImgSrc = html => { const m = /<img[^>]+src=["']([^"']+)["']/i.exec(html || ''); return m ? m[1].replace(/&amp;/g, '&') : ''; };
+  const htmlToText = html => { const d = document.createElement('div'); d.innerHTML = String(html || '').replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h\d)>/gi, '\n'); return (d.textContent || '').replace(/\n{3,}/g, '\n\n').trim(); };
+  /** DataTransfer（貼り付け・ドロップ）から画像と文章を取り出す */
+  async function fromTransfer(dt) {
+    const out = { text: '', image: null, imageUrl: '' };
+    if (!dt) return out;
+    const file = [...(dt.files || [])].find(f => /^image\//.test(f.type)) || [...(dt.items || [])].filter(i => i.kind === 'file' && /^image\//.test(i.type)).map(i => i.getAsFile()).find(Boolean);
+    if (file) out.image = await fileToImage(file);
+    const html = dt.getData && dt.getData('text/html');
+    const plain = dt.getData && dt.getData('text/plain');
+    const uri = dt.getData && (dt.getData('text/uri-list') || '').split('\n').find(x => /^https?:/.test(x));
+    if (!out.image) { out.imageUrl = htmlImgSrc(html) || (uri && /\.(png|jpe?g|webp|gif)|googleusercontent|gstatic/i.test(uri) ? uri : ''); if (out.imageUrl) out.image = await urlToImage(out.imageUrl); }
+    out.text = (plain || htmlToText(html) || '').trim();
+    if (out.imageUrl && out.text === out.imageUrl) out.text = '';
+    return out;
+  }
+  /** ボタンでクリップボードを読む（画像・文章・HTMLの画像） */
+  async function fromClipboard() {
+    const out = { text: '', image: null, imageUrl: '' };
+    try {
+      if (!navigator.clipboard?.read) throw new Error('no read');
+      for (const item of await navigator.clipboard.read()) {
+        const imgType = item.types.find(t => /^image\//.test(t));
+        if (imgType && !out.image) out.image = await shrink(await blobToDataUrl(await item.getType(imgType)));
+        if (item.types.includes('text/html')) { const h = await (await item.getType('text/html')).text(); if (!out.image) { out.imageUrl = htmlImgSrc(h); if (out.imageUrl) out.image = await urlToImage(out.imageUrl); } if (!out.text) out.text = htmlToText(h); }
+        if (item.types.includes('text/plain')) { const t = (await (await item.getType('text/plain')).text()).trim(); if (t) out.text = t; }
+      }
+    } catch (e) {
+      try { out.text = (await navigator.clipboard.readText()).trim(); }
+      catch { throw new Error('クリップボードを読みとれませんでした。この画面で Ctrl+V（Macは ⌘+V）を押して貼り付けてください。'); }
+    }
+    if (out.imageUrl && out.text === out.imageUrl) out.text = '';
+    return out;
+  }
+  return { get, set, clear, ready, frame, test, generate, renderFlyer, flyerFromText, label, guide, fromClipboard, fromTransfer, fileToImage, webUrl: WEB, openWeb: () => window.open(WEB, '_blank', 'noopener') };
 })();

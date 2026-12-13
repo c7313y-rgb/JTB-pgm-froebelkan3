@@ -44,23 +44,71 @@ window.STUDIO = (() => {
     }
     async function refresh() { const r = await S.call('get_work', { id: work.id }); work = r; Object.assign(f, r.form); return r; }
 
-    // このPCのGeminiとつなぐ（体験モード：APIキーはこのブラウザにだけ保存）
-    function connect() {
-      return new Promise(res => {
-        let ok = false;
-        const m = modal('このPCのGeminiとつなぐ', `<div class="stack">
-          <p class="small">あなたのGoogleアカウントで <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio（APIキーの作成ページ）</a> を開き、「APIキーを作成」→ できたキーをコピーして下に貼り付けます。</p>
-          <label class="field"><span>Gemini APIキー</span><input type="password" id="ckey" placeholder="AIza…" autocomplete="off"></label>
-          <p class="small muted">キーはこのPCのブラウザにだけ保存され、サーバーには送りません（先生の「チラシ制作AIスタジオ」タブの設定と共通）。共用PCでは使い終わったら先生の画面の「キーを消す」で消してください。</p>
-          <div class="row end"><button class="btn ghost" data-close>やめる</button><button class="btn mint" id="ctest">接続テストしてつなぐ</button></div></div>`, { onClose: () => res(ok) });
-        window.AIBO_IDS?.attachPw(m.el.querySelector('#ckey'));
-        m.el.querySelector('#ctest').onclick = async e => {
-          const key = m.el.querySelector('#ckey').value.trim(); if (!key) return toast('APIキーを貼り付けてください。', true);
-          busy(e.target, true, 'テスト中…');
-          try { const r = await G.test(key); ok = true; toast(`つながりました（${r.textModel}）。`); m.close(); }
-          catch (er) { APP.fail(er); busy(e.target, false); }
-        };
-      });
+    // Geminiの答え（画像＋文章）を取りこむ画面
+    //  Geminiの「回答をコピー」は文章だけしかコピーしないため、画像と文章を別々に受けとって1つの回答にまとめる
+    let importing = false;
+    function importAnswer() {
+      if (importing) return; importing = true;
+      const got = { image: null, text: '' };
+      const m = modal('Geminiの答えを取り込む', `<div class="stack import-box">
+        <div class="paste-zone" id="pz" tabindex="0" contenteditable="true" aria-label="ここに貼り付け">
+          <b>ここをクリックして Ctrl+V（Macは ⌘+V）で貼り付け</b><br><span class="small">画像をドラッグしてここに落としてもOK</span></div>
+        <div class="grid g2">
+          <section class="slot" id="slotImg"><h3>🖼 画像（チラシ）</h3><div class="slot-body" id="imgBox"><p class="small muted">Geminiの画像を<b>右クリック →「画像をコピー」</b>して、上に貼り付け。<br>保存した画像なら下のボタンからえらべるよ。</p></div>
+            <div class="row"><label class="btn ghost small">📁 画像ファイルをえらぶ<input type="file" accept="image/*" id="impFile" hidden></label></div></section>
+          <section class="slot" id="slotTxt"><h3>📝 文章</h3><textarea id="impText" maxlength="8000" placeholder="Geminiの答えの下の「コピー」をおして、ここか上に貼り付け"></textarea></section>
+        </div>
+        <p class="err" id="impErr" role="alert"></p>
+        <div class="row between"><button class="btn ghost" id="impClip">📋 クリップボードから読みこむ</button>
+          <div class="row"><button class="btn ghost" data-close>やめる</button><button class="btn sun" id="impSave" disabled>④に保存する</button></div></div></div>`, { wide: true, onClose: () => { importing = false; document.removeEventListener('paste', onPaste); } });
+      const el = m.el, err = el.querySelector('#impErr'), pz = el.querySelector('#pz');
+      const show = () => {
+        el.querySelector('#imgBox').innerHTML = got.image ? `<img src="${esc(got.image)}" alt="取りこんだ画像"><button class="btn ghost small" id="imgClear">画像をはずす</button>`
+          : `<p class="small muted">Geminiの画像を<b>右クリック →「画像をコピー」</b>して、上に貼り付け。<br>保存した画像なら下のボタンからえらべるよ。</p>`;
+        el.querySelector('#imgClear')?.addEventListener('click', () => { got.image = null; show(); });
+        el.querySelector('#slotImg').classList.toggle('ok', !!got.image);
+        el.querySelector('#slotTxt').classList.toggle('ok', !!el.querySelector('#impText').value.trim());
+        el.querySelector('#impSave').disabled = !got.image && !el.querySelector('#impText').value.trim();
+      };
+      const take = r => {
+        err.textContent = '';
+        if (r.image) got.image = r.image;
+        if (r.text) { const ta = el.querySelector('#impText'); if (!ta.value.trim()) ta.value = r.text; else if (!ta.value.includes(r.text)) ta.value += '\n\n' + r.text; }
+        if (!r.image && r.imageUrl) err.textContent = 'この貼り付けからは画像を取りこめなかったよ。Geminiの画像を右クリック→「画像をコピー」してから、もう一度貼り付けてね（または画像を保存して「画像ファイルをえらぶ」）。';
+        else if (!r.image && !r.text) err.textContent = '画像も文章も見つからなかったよ。もう一度コピーしてから貼り付けてね。';
+        else toast(r.image && r.text ? '画像と文章を受けとったよ！' : r.image ? '画像を受けとったよ！文章もあれば貼り付けてね。' : '文章を受けとったよ！画像もあれば貼り付けてね。');
+        show();
+      };
+      const busyWrap = async (fn) => { pz.classList.add('busy'); try { take(await fn()); } catch (er) { err.textContent = er.message; } finally { pz.classList.remove('busy'); pz.innerHTML = '<b>ここをクリックして Ctrl+V（Macは ⌘+V）で貼り付け</b><br><span class="small">画像をドラッグしてここに落としてもOK</span>'; } };
+      // 貼り付け（画面のどこでも。文章の欄に直接貼るときは、そのまま入る）
+      function onPaste(e) {
+        if (!el.isConnected) return;
+        const dt = e.clipboardData; const hasImg = dt && ([...dt.items || []].some(i => i.kind === 'file' && /^image\//.test(i.type)) || /<img/i.test(dt.getData('text/html') || ''));
+        if (e.target.id === 'impText' && !hasImg) { setTimeout(show, 0); return; }
+        e.preventDefault(); busyWrap(() => G.fromTransfer(dt));
+      }
+      document.addEventListener('paste', onPaste);
+      pz.addEventListener('keydown', e => { if (!(e.ctrlKey || e.metaKey) && e.key.length === 1) e.preventDefault(); });
+      pz.addEventListener('dragover', e => { e.preventDefault(); pz.classList.add('over'); });
+      pz.addEventListener('dragleave', () => pz.classList.remove('over'));
+      pz.addEventListener('drop', e => { e.preventDefault(); pz.classList.remove('over'); busyWrap(() => G.fromTransfer(e.dataTransfer)); });
+      el.querySelector('#impText').addEventListener('input', show);
+      el.querySelector('#impFile').onchange = e => busyWrap(async () => ({ image: await G.fileToImage(e.target.files[0]), text: '' }));
+      el.querySelector('#impClip').onclick = () => busyWrap(() => G.fromClipboard());
+      el.querySelector('#impSave').onclick = async e => {
+        const text = el.querySelector('#impText').value.trim();
+        busy(e.target, true, '保存中…');
+        try {
+          if (!work.id) await persist('作品をつくった');
+          const image = got.image || await G.flyerFromText(text, f);
+          const w2 = await S.call('add_result', { workId: work.id, text, image, by: 'Gemini（gemini.google.com から取り込み）' + (got.image ? '' : '｜チラシはアプリで組版') });
+          await persist(got.image ? 'Geminiの画像と答えを取りこんだ' : 'Geminiの答え（文章）を取りこんだ');
+          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; viaWeb = false;
+          m.close(); UI.confetti(40); toast(got.image ? 'Geminiのチラシ画像を取りこんだよ！' : '文章からチラシ画像をつくったよ！Geminiの画像があれば、もう一度取りこんでね。'); step = 4; draw();
+        } catch (er) { err.textContent = er.message; busy(e.target, false); }
+      };
+      setTimeout(() => pz.focus(), 60);
+      show();
     }
     function stepsBar() {
       const names = ['① 素材', '② お願い', '③ Geminiへ', '④ チェック'];
@@ -128,7 +176,6 @@ window.STUDIO = (() => {
       const text = G.frame(f, level);
       const canWeb = isT || room.settings?.geminiWeb;
       const canApi = isT && G.ready();
-      const gs = G.get(), directApi = canDirect && G.ready() && gs.models.length;
       p.innerHTML = `<section class="card stack">
         <h2>③ Geminiへ送ろう</h2>
         <p class="small muted">これが Gemini に読みこませる <b>定型フォーム</b> だよ。${f.images.length ? `写真 ${f.images.length}枚もいっしょに送ります（方法Bのとき）。` : ''}</p>
@@ -141,38 +188,28 @@ window.STUDIO = (() => {
           ${canWeb ? `<div class="method a stack"><h3>✨ 自分でGeminiを開く</h3><p class="small">学校のアカウントでGeminiを開いて、フォームを貼り付けて送信。できた答えを④で保存しよう。</p>
               <button class="btn" id="web">フォームをコピーしてGeminiを開く</button></div>` : ''}
           ${canDirect ? `<div class="method c stack"><h3>🚀 Geminiに直接送る <span class="chip demo">体験モード</span></h3>
-              ${directApi ? `<p class="small">このPCのGeminiに、そのまま送って生成するよ。できた答えは<b>④に自動で表示</b>されるよ。</p>
-                <p class="small muted">● このPCのGeminiとつながっています（${esc(f.output === 'text' ? gs.textModel : (gs.imageModel || '画像モデルなし'))}）</p>`
-              : `<p class="small">あなたのGemini（gemini.google.com）が開いて、お願いの文がコピーされるよ。貼り付けて送信 → 答えをコピー → ここにもどって<b>④で「答えを取り込む」</b>。</p>
-                <p class="small muted">ボタン1つで④に自動表示したいときは <button type="button" class="link-btn small" data-connect>このPCのGeminiとつなぐ（APIキー）</button></p>`}
+              <p class="small">あなたのGemini（gemini.google.com）が開いて、お願いの文がコピーされるよ。貼り付けて送信 → できたら<b>画像と文章をコピー</b> → このタブにもどると<b>取り込む画面</b>が出るよ。</p>
               <button class="btn coral" id="direct">Geminiに直接送る</button></div>` : ''}
         </div>
-        <div class="note mint small" id="genwait" hidden><span class="spinner dark"></span>　Geminiが考えているよ…（数十秒かかることがあります）</div>
         <div class="row between"><button class="btn ghost" data-back>← ②へ</button><button class="btn ghost" id="to4">④ 回答を保存・チェックする →</button></div></section>`;
       $('[data-back]').onclick = () => { step = 2; draw(); };
       $('#to4').onclick = () => { step = 4; draw(); };
-      $('[data-connect]')?.addEventListener('click', async () => { if (await connect()) s3(p); });
-      $('#direct')?.addEventListener('click', async e => {
-        if (G.ready() && G.get().models.length) return directApiSend(e.target);
-        // APIキーがないとき：あなたのGemini（Web）を開いて、お願いの文をコピー
+      $('#direct')?.addEventListener('click', async () => {
+        // あなたのGemini（gemini.google.com）を開いて、お願いの文をコピー。もどってきたら取り込む画面を出す
         await UI.copy(text); G.openWeb(); viaWeb = true;
         try { await persist('Geminiに直接送る（Geminiを開いた）', { detail: 'gemini.google.com' }); } catch (er) { APP.fail(er); }
         step = 4; draw();
-        modal('Geminiで送信しよう', `<ol class="stack"><li>開いたGeminiの入力欄に<b>貼り付け</b>（Ctrl+V／長おし→ペースト）して送信</li>
-          <li>答えが出たら、答えの下の<b>「コピー」</b>をおす（画像は右クリック→「画像をコピー」）</li>
-          <li>このタブにもどって<b>「📋 Geminiの答えを取り込む」</b>をおす → ④に表示されるよ</li></ol>
+        modal('Geminiで送信しよう', `<ol class="stack"><li>開いたGeminiの入力欄に<b>貼り付け</b>（Ctrl+V）して送信</li>
+          <li>チラシの画像ができたら、<b>画像を右クリック →「画像をコピー」</b></li>
+          <li>このタブにもどって、出てきた画面で <b>Ctrl+V</b>（貼り付け）</li>
+          <li>文章もほしいときは、答えの下の<b>「コピー」</b>→ もう一度 <b>Ctrl+V</b></li>
+          <li>「④に保存する」をおすと、Geminiのチラシが④に表示されるよ</li></ol>
           <div class="row end"><button class="btn sun" data-close>わかった</button></div>`);
+        const back = () => { if (document.visibilityState !== 'visible' || !viaWeb) return; window.removeEventListener('focus', back); document.removeEventListener('visibilitychange', back);
+          document.querySelectorAll('.modal-bg').forEach(x => x.remove()); if (step === 4 && $('#clip')) importAnswer(); };
+        setTimeout(() => { window.addEventListener('focus', back); document.addEventListener('visibilitychange', back); }, 800);
+        APP.cleanup = [...(APP.cleanup || []), () => { window.removeEventListener('focus', back); document.removeEventListener('visibilitychange', back); }];
       });
-      async function directApiSend(btn) {
-        busy(btn, true, '生成中…'); $('#genwait').hidden = false;
-        try {
-          const r = await G.generate(f, level);
-          await persist('Geminiに直接送った（体験モード）');
-          const w2 = await S.call('add_result', { workId: work.id, text: r.text, image: r.image, by: G.label(r, 'このPC') });
-          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null;
-          UI.confetti(40); toast(r.note ? `${r.note}、Geminiの文章からチラシ画像をつくったよ！` : 'Geminiのチラシがとどいたよ！'); step = 4; draw();
-        } catch (er) { APP.fail(er); busy(btn, false); const gw = $('#genwait'); if (gw) gw.hidden = true; }
-      }
       $('#web')?.addEventListener('click', async () => { await UI.copy(text); G.openWeb(); await persist('フォームをコピーしてGeminiを開いた', { detail: 'Gemini Web' });
         modal('Geminiで貼り付けよう', `<ol class="stack"><li>開いたGeminiの入力欄を長おし（またはCtrl+V）して<b>貼り付け</b></li><li>送信して、答えが出るのを待つ</li><li>答えの文章をコピー、画像は長おしして保存</li><li>このアプリにもどって<b>④</b>で保存しよう</li></ol><div class="row end"><button class="btn sun" data-close id="go4">④へすすむ</button></div>`);
         $('#go4').onclick = () => { step = 4; draw(); }; });
@@ -195,7 +232,7 @@ window.STUDIO = (() => {
         <h2>④ 回答ストレージ　—　チェック＆トライ</h2>
         ${work.status === 'sent' ? `<div class="note mint"><span class="spinner dark"></span>　先生がGeminiで生成しているよ。できたら、ここに自動で表示されるよ。</div>` : ''}
         ${isT || room.settings?.geminiWeb || canDirect ? `<div class="row"><button class="btn ${viaWeb ? 'sun big' : 'ghost'}" id="clip">📋 Geminiの答えを取り込む</button>
-            <span class="small muted">Geminiで答えの「コピー」をおしてから、このボタンをおしてね（文章・画像）。</span></div>
+            <span class="small muted">Geminiの画像（右クリック→「画像をコピー」）と文章を、貼り付けて取りこめるよ。</span></div>
           <details class="card flat" ${res.length || viaWeb ? '' : 'open'}><summary><b>Geminiの答えを自分で保存する</b>（貼り付け・画像をえらぶ）</summary>
           <div class="stack" style="margin-top:10px"><label class="field"><span>答えの文章（貼り付け）</span><textarea id="pasteText" maxlength="8000" placeholder="Geminiの答えをコピーして貼り付けよう"></textarea></label>
             <label class="btn ghost" style="width:max-content">🖼 できた画像をえらぶ<input type="file" accept="image/*" id="pasteImg" hidden></label><div class="thumbs" id="pasteThumb"></div>
@@ -224,14 +261,7 @@ window.STUDIO = (() => {
           await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; toast('回答ストレージに保存したよ！'); draw(); }
         catch (er) { APP.fail(er); busy(e.target, false); }
       };
-      $('#clip')?.addEventListener('click', async e => {
-        busy(e.target, true, '取り込み中…');
-        try { const c = await G.fromClipboard(); if (!work.id) await persist('作品をつくった');
-          const image = c.image || await G.flyerFromText(c.text, f);
-          const w2 = await S.call('add_result', { workId: work.id, text: c.text, image, by: 'Gemini（gemini.google.com から取り込み）' + (c.image ? '' : '｜チラシはアプリで組版') });
-          await refresh(); fresh = (w2?.results || work.results || []).slice(-1)[0]?.at || null; viaWeb = false; UI.confetti(40); toast('Geminiの答えを取り込んだよ！'); draw(); }
-        catch (er) { APP.fail(er); busy(e.target, false); }
-      });
+      $('#clip')?.addEventListener('click', () => importAnswer());
       if (fresh) setTimeout(() => $('.result-card.fresh')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
       $$('[data-copytxt]').forEach(b => b.onclick = () => UI.copy(res[+b.dataset.copytxt].text));
       $$('[data-zoom]').forEach(im => im.onclick = () => modal('チラシ', `<img src="${esc(im.src)}" alt="チラシの画像" style="width:100%;max-height:none">`, { wide: true }));

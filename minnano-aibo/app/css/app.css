@@ -318,3 +318,14 @@ td.num,th.num{text-align:center}
 .method h3 .chip{font-size:12px;vertical-align:middle}
 .result-card.fresh{box-shadow:0 0 0 4px var(--sun);animation:fresh 1.2s ease 2}
 @keyframes fresh{50%{box-shadow:0 0 0 10px var(--sun-l)}}
+/* Geminiの答えを取り込む画面 */
+.paste-zone{border:3px dashed var(--sky);border-radius:var(--r-l);background:var(--sky-l);padding:22px;text-align:center;color:var(--navy);cursor:text;outline:none;min-height:96px;caret-color:transparent}
+.paste-zone:focus{border-color:var(--navy);box-shadow:0 0 0 4px var(--sun-l)}
+.paste-zone.over{background:var(--sun-l);border-color:var(--sun)}
+.paste-zone.busy{opacity:.6;pointer-events:none}
+.paste-zone img{display:none}
+.import-box .slot{border:2px solid var(--line);border-radius:var(--r);padding:12px;background:#fff;display:grid;gap:8px;align-content:start}
+.import-box .slot.ok{border-color:var(--mint);background:var(--mint-l)}
+.import-box .slot h3{margin:0}
+.import-box .slot img{max-height:360px;width:auto;max-width:100%;border-radius:10px;display:block;margin:0 auto 6px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.import-box textarea{min-height:200px}
