@@ -10,8 +10,13 @@ window.TEACHER = (() => {
   const appUrl = () => location.href.split('#')[0].split('?')[0];
   const joinUrl = (code, next) => `${appUrl()}#/join/${code}${next ? '/' + next : ''}`;
 
+  const LAST_ID = 'aibo.lastTeacherId';
+  const lastId = () => { try { return localStorage.getItem(LAST_ID) || ''; } catch { return ''; } };
+  const guideLink = (label = 'IDとパスワードの早見表') => `<button type="button" class="link-btn small" data-guide>🔑 ${label}</button>`;
+  const bindGuide = () => $$('[data-guide]').forEach(b => b.onclick = () => UI.idGuide('teacher'));
   function remember(t) {
     T = t;
+    try { localStorage.setItem(LAST_ID, t.id); } catch { /* 保存できなくても動く */ }
     S.who.set({ ...(S.who.get() || {}), role: 'teacher', teacherId: t.id, schoolId: t.schoolId, schoolName: t.schoolName, name: t.name, level: t.level });
     APP.topbar();
   }
@@ -30,8 +35,8 @@ window.TEACHER = (() => {
           <h1>教師IDを発行する</h1>
           <p class="muted">学校の情報と、先生ご自身のパスワードを決めてください。発行された<b>教師ID</b>とパスワードで、教材アプリにログインできます。</p>
           <form class="form" id="reg" novalidate>
-            <div class="note small">同じ学校の先生がすでに登録している場合は、その<b>学校ID</b>を入れると、学校の情報の入力をはぶけます。</div>
-            <label class="field"><span>学校ID（お持ちの場合だけ）</span><input type="text" name="schoolId" placeholder="例：S-AB23CD" autocomplete="off" autocapitalize="characters"></label>
+            <div class="note small">同じ学校の先生がすでに登録している場合は、その<b>学校ID</b>（S-ではじまる）を入れると、学校の情報の入力をはぶけます。<b>はじめての学校なら空のまま</b>でOKです。　${guideLink()}</div>
+            <label class="field"><span>学校ID（お持ちの場合だけ）</span><input type="text" name="schoolId" placeholder="例：S-AB23CD" inputmode="email"></label>
             <div id="school-fields" class="form">
               <label class="field"><span>学校名<em class="req">必須</em></span><input type="text" name="schoolName" maxlength="60" placeholder="例：みらい市立みらい小学校"></label>
               <div class="grid g2" style="gap:12px">
@@ -41,7 +46,7 @@ window.TEACHER = (() => {
             </div>
             <label class="field"><span>先生のお名前（画面の表示用）</span><input type="text" name="teacherName" maxlength="40" placeholder="例：山田 先生"></label>
             <label class="field"><span>連絡用メールアドレス</span><input type="email" name="email" maxlength="120" autocomplete="email" placeholder="学校のメールアドレス"><small>IDを忘れたときの確認に使います。</small></label>
-            <label class="field"><span>パスワード（8文字以上）<em class="req">必須</em></span><input type="password" name="password" minlength="8" autocomplete="new-password"></label>
+            <label class="field"><span>教材アプリのパスワード（8文字以上）<em class="req">必須</em></span><input type="password" name="password" minlength="8" autocomplete="new-password"><small>LPの「無料体験」のパスワードとは別です。生徒には伝えません。</small></label>
             <label class="field"><span>パスワード（確認）<em class="req">必須</em></span><input type="password" name="password2" autocomplete="new-password"></label>
             <label class="row small"><input type="checkbox" name="agree" style="width:24px;height:24px"> 教職員として利用し、児童生徒の個人情報（氏名など）を必要な範囲だけ入力することに同意します。</label>
             <p class="err" id="reg-err" role="alert"></p>
@@ -58,11 +63,15 @@ window.TEACHER = (() => {
           <p class="small muted">すでに教師IDをお持ちの方は <a href="#/login">ログイン</a> へ。</p>
         </aside>
       </div>`;
-    const f = $('#reg');
-    f.schoolId.addEventListener('input', () => { f.schoolId.value = f.schoolId.value.toUpperCase(); $('#school-fields').hidden = !!f.schoolId.value.trim(); });
+    const f = $('#reg'), ID = window.AIBO_IDS;
+    ID.attachIdHint(f.schoolId, 'school'); ID.attachPw(f.password); ID.attachPw(f.password2); bindGuide();
+    const syncSchool = () => { $('#school-fields').hidden = ID.kind(f.schoolId.value).kind === 'school'; };
+    f.schoolId.addEventListener('input', syncSchool); f.schoolId.addEventListener('blur', syncSchool);
     f.onsubmit = async e => {
       e.preventDefault(); const err = $('#reg-err'); err.textContent = '';
       const v = Object.fromEntries(new FormData(f));
+      v.schoolId = ID.normId(v.schoolId); f.schoolId.value = v.schoolId;
+      if (v.schoolId && ID.kind(v.schoolId).kind !== 'school') { const m = ID.message('school', ID.kind(v.schoolId)); err.innerHTML = m ? m[1] : '学校IDは「S-」ではじまる8文字です。'; return f.schoolId.focus(); }
       if (!v.schoolId && !v.schoolName.trim()) return err.textContent = '学校名を入力してください。';
       if (!v.schoolId && !v.level) return err.textContent = '校種を選んでください。';
       if (v.password.length < 8) return err.textContent = 'パスワードは8文字以上にしてください。';
@@ -70,16 +79,20 @@ window.TEACHER = (() => {
       if (!f.agree.checked) return err.textContent = '同意のチェックをお願いします。';
       const btn = f.querySelector('[type=submit]'); busy(btn, true, '発行中…');
       try {
-        const r = await S.call('register_teacher', { schoolId: v.schoolId.trim(), schoolName: v.schoolName, level: v.level, pref: v.pref, teacherName: v.teacherName, email: v.email, password: v.password });
+        const r = await S.call('register_teacher', { schoolId: v.schoolId, schoolName: v.schoolName, level: v.level, pref: v.pref, teacherName: v.teacherName, email: v.email, password: v.password });
         remember(r.teacher); UI.confetti();
         main().innerHTML = `<section class="card center stack" style="max-width:720px;margin:auto">
           <h1>教師IDを発行しました 🎉</h1>
-          <p>この2つは<b>メモしておいてください</b>。次からは教師IDとパスワードでログインします。</p>
-          <div><div class="muted small">教師ID</div><div class="idbox">${esc(r.teacherId)}</div></div>
-          <div><div class="muted small">学校ID（同じ学校の先生が登録するときに使います）</div><div class="idbox" style="font-size:24px">${esc(r.schoolId)}</div></div>
-          <div class="row" style="justify-content:center"><button class="btn ghost" data-copy>IDをコピー</button><a class="btn big" href="#/t">教材アプリをはじめる →</a></div>
-          <p class="small muted">パスワードは画面に表示しません。忘れた場合は ${esc(window.AIBO_APP_CONFIG.contactName)} へご連絡ください。</p></section>`;
-        $('[data-copy]').onclick = () => UI.copy(`教師ID: ${r.teacherId}\n学校ID: ${r.schoolId}`);
+          <p>次の控えを<b>メモしておいてください</b>。次からは<b>教師ID</b>とパスワードでログインします。</p>
+          <div class="id-card">
+            <div class="id-row main"><span class="lbl">教師ID</span><span class="idbox">${esc(r.teacherId)}</span><span class="use">先生のログインに使う／生徒には「クラスコード」として伝える</span></div>
+            <div class="id-row"><span class="lbl">学校ID</span><span class="idbox" style="font-size:24px">${esc(r.schoolId)}</span><span class="use">同じ学校の先生が教師IDを発行するときだけ使う（ログインには使わない）</span></div>
+            <div class="id-row"><span class="lbl">パスワード</span><span class="idbox" style="font-size:20px">（表示しません）</span><span class="use">いま決めた8文字以上。生徒には伝えない</span></div>
+          </div>
+          <div class="row" style="justify-content:center"><button class="btn ghost" data-copy>控えをコピー</button>${guideLink()}<a class="btn big" href="#/t">教材アプリをはじめる →</a></div>
+          <p class="small muted">パスワードを忘れた場合は ${esc(window.AIBO_APP_CONFIG.contactName)} へご連絡ください。</p></section>`;
+        bindGuide();
+        $('[data-copy]').onclick = () => UI.copy(`【みんなの生成AI 教材アプリ】\n教師ID（ログイン用・生徒のクラスコード）: ${r.teacherId}\n学校ID（同じ学校の先生の登録用・ログインには使わない）: ${r.schoolId}\nパスワード: 発行時に決めたもの（生徒には伝えない）\nアプリ: ${appUrl()}`);
       } catch (e2) { err.textContent = e2.message; busy(btn, false); }
     };
   }
@@ -90,20 +103,32 @@ window.TEACHER = (() => {
       <section class="card" style="max-width:520px;margin:auto">
         ${UI.robo('先生、おかえりなさい！')}
         <h1>先生のログイン</h1>
-        <form class="form" id="login">
-          <label class="field"><span>教師ID</span><input type="text" name="teacherId" placeholder="例：T-AB23CD" autocomplete="username" autocapitalize="characters" required></label>
-          <label class="field"><span>パスワード</span><input type="password" name="password" autocomplete="current-password" required></label>
+        <form class="form" id="login" novalidate>
+          <label class="field"><span>教師ID（T-ではじまる8文字）</span><input type="text" name="teacherId" placeholder="例：T-AB23CD" autocomplete="username" inputmode="email" value="${esc(lastId())}">
+            ${lastId() ? '<small>この端末で前回ログインした教師IDを入れてあります。</small>' : ''}</label>
+          <label class="field"><span>教材アプリのパスワード</span><input type="password" name="password" autocomplete="current-password"></label>
+          <p class="small muted" style="margin:0">学校ID（S-）・LPの無料体験のメールアドレスとは別です。　${guideLink('どのIDを入れる？')}</p>
           <p class="err" role="alert"></p>
           <button class="btn big block" type="submit">ログイン</button>
         </form>
         <hr><p class="center small">教師IDをお持ちでない方は<br><a class="btn sun" href="#/register" style="margin-top:8px">教師IDを発行する</a></p>
       </section>`;
-    const f = $('#login');
-    f.teacherId.addEventListener('input', () => f.teacherId.value = f.teacherId.value.toUpperCase());
+    const f = $('#login'), ID = window.AIBO_IDS;
+    ID.attachIdHint(f.teacherId, 'teacher'); ID.attachPw(f.password); bindGuide();
+    setTimeout(() => (f.teacherId.value ? f.password : f.teacherId).focus(), 50);
     f.onsubmit = async e => {
-      e.preventDefault(); const btn = f.querySelector('button'); busy(btn, true, 'ログイン中…');
-      try { remember(await S.call('teacher_login', { teacherId: f.teacherId.value.trim(), password: f.password.value })); toast('ログインしました。'); APP.go('t'); }
-      catch (e2) { f.querySelector('.err').textContent = e2.message; busy(btn, false); }
+      e.preventDefault(); const err = f.querySelector('.err'); err.textContent = '';
+      const id = ID.normId(f.teacherId.value); f.teacherId.value = id;
+      const k = ID.kind(id);
+      if (k.kind === 'empty') { err.textContent = '教師IDを入れてください。'; return f.teacherId.focus(); }
+      if (k.kind !== 'teacher') { const m = ID.message('teacher', k); err.innerHTML = m ? m[1] : '教師IDは「T-」ではじまる8文字です。'; return f.teacherId.focus(); }
+      if (!f.password.value) { err.textContent = 'パスワードを入れてください。'; return f.password.focus(); }
+      const btn = f.querySelector('[type=submit]'); busy(btn, true, 'ログイン中…');
+      try { remember(await S.call('teacher_login', { teacherId: id, password: f.password.value })); toast('ログインしました。'); APP.go('t'); }
+      catch (e2) {
+        err.innerHTML = esc(e2.message) + (/ちがいます/.test(e2.message) ? '<br><span class="small">パスワードは「教師IDを発行したときに決めたもの」です（LPの無料体験のパスワードとは別）。' + (S.live ? '' : '体験モードでは、教師IDを発行した端末・ブラウザでだけログインできます。') + '</span>' : '');
+        busy(btn, false);
+      }
     };
   }
 
@@ -242,7 +267,9 @@ window.TEACHER = (() => {
         <div class="stack">
           <h1 style="margin:0">生徒の入口</h1>
           <p>生徒はタブレットのカメラで<b>このQRコードを読みとる</b>か、アプリの「生徒」から<b>クラスコード</b>を入れます。<br>そのあと「学年・組・番号」と「なまえ（カタカナ）」を入れるだけで参加できます。</p>
-          <div><span class="muted small">クラスコード</span><br><span class="idbox">${esc(t.id)}</span></div>
+          <div><span class="muted small">クラスコード（＝あなたの教師ID）</span><br><span class="idbox">${esc(t.id)}</span></div>
+          <p class="small muted" style="margin:0">生徒に伝えるのはこのコードだけです。<b>先生のパスワード・学校IDは伝えないでください。</b>日本語入力のまま「ー」や全角で入れても、自動で正しい形にそろえます。　${guideLink()}</p>
+          ${S.live ? '' : '<p class="note sun small" style="margin:0"><b>体験モード</b>：生徒の参加はこのブラウザの中だけです（同じブラウザの別タブで試せます）。ほかのタブレットから参加するには本番モードの設定が必要です。</p>'}
           <div class="row"><button class="btn sun" data-big>📺 大きく映す</button><button class="btn ghost" data-copy>リンクをコピー</button></div>
         </div>
       </section>
@@ -254,7 +281,8 @@ window.TEACHER = (() => {
         <p class="small muted">使用する生徒数は、タブレットで参加できる人数の上限です（ワークシートの配布数・アクセス数と連動）。同じ生徒がもう一度入っても人数はふえません。</p>
         <div id="roster"></div>
       </section>`;
-    $('[data-big]').onclick = () => modal('生徒の入口', `<div class="center"><div class="qr">${UI.qrSvg(url, 10).replace('<svg', '<svg style="width:min(70vh,90vw);height:auto"')}</div><p class="idbox" style="margin-top:12px">${esc(t.id)}</p></div>`, { wide: true });
+    bindGuide();
+    $('[data-big]').onclick = () => modal('生徒の入口', `<div class="center"><div class="qr">${UI.qrSvg(url, 10).replace('<svg', '<svg style="width:min(70vh,90vw);height:auto"')}</div><p style="margin:12px 0 0;font-weight:700">クラスコード</p><p class="idbox" style="margin-top:4px">${esc(t.id)}</p><p class="small muted">パスワードはいりません</p></div>`, { wide: true });
     $('[data-copy]').onclick = () => UI.copy(url);
     $('[data-limit]').onclick = async () => { try { remember(await S.call('teacher_update', { studentLimit: +$('#limit').value })); toast('人数を変更しました。'); } catch (e) { APP.fail(e); } };
     let list = [];
@@ -384,12 +412,13 @@ window.TEACHER = (() => {
     main().innerHTML = `${tabs('t/settings')}
       <div class="grid g2">
         <section class="card stack"><h2>アカウント</h2>
-          <table><tbody><tr><th>学校</th><td>${esc(t.schoolName)}（${levelName(t.level)}${t.pref ? '・' + esc(t.pref) : ''}）</td></tr><tr><th>学校ID</th><td><b>${esc(t.schoolId)}</b></td></tr>
-          <tr><th>教師ID</th><td><b>${esc(t.id)}</b></td></tr><tr><th>印刷</th><td>${t.printsUsed} / ${t.printQuota} 回</td></tr></tbody></table>
-          <label class="field"><span>表示名</span><input type="text" id="nm" value="${esc(t.name)}" maxlength="40"></label><button class="btn ghost" data-name>表示名を保存</button></section>
+          <table><tbody><tr><th>学校</th><td>${esc(t.schoolName)}（${levelName(t.level)}${t.pref ? '・' + esc(t.pref) : ''}）</td></tr><tr><th>学校ID</th><td><b>${esc(t.schoolId)}</b><br><span class="small muted">同じ学校の先生の登録用（ログインには使わない）</span></td></tr>
+          <tr><th>教師ID</th><td><b>${esc(t.id)}</b><br><span class="small muted">ログイン用・生徒のクラスコード</span></td></tr><tr><th>印刷</th><td>${t.printsUsed} / ${t.printQuota} 回</td></tr></tbody></table>
+          <label class="field"><span>表示名</span><input type="text" id="nm" value="${esc(t.name)}" maxlength="40"></label><button class="btn ghost" data-name>表示名を保存</button>${guideLink()}</section>
         <section class="card stack"><h2>パスワードの変更</h2>
           <label class="field"><span>今のパスワード</span><input type="password" id="pw0" autocomplete="current-password"></label>
           <label class="field"><span>新しいパスワード（8文字以上）</span><input type="password" id="pw1" autocomplete="new-password"></label>
+          <label class="field"><span>新しいパスワード（確認）</span><input type="password" id="pw2" autocomplete="new-password"></label>
           <button class="btn" data-pw>変更する</button></section>
         <section class="card stack"><h2>チラシ制作AIスタジオ</h2>
           <label class="toggle"><input type="checkbox" id="gw" ${t.settings.geminiWeb ? 'checked' : ''}><span class="sw"></span>生徒が自分の端末で Gemini を開くボタンを出す</label>
@@ -397,7 +426,12 @@ window.TEACHER = (() => {
           <a class="btn ghost" href="#/t/studio">Geminiの接続設定へ</a></section>
       </div>`;
     $('[data-name]').onclick = async () => { try { remember(await S.call('teacher_update', { name: $('#nm').value.trim() })); toast('保存しました。'); } catch (e) { APP.fail(e); } };
-    $('[data-pw]').onclick = async () => { try { await S.call('change_password', { current: $('#pw0').value, next: $('#pw1').value }); toast('パスワードを変更しました。'); $('#pw0').value = $('#pw1').value = ''; } catch (e) { APP.fail(e); } };
+    ['#pw0', '#pw1', '#pw2'].forEach(s2 => window.AIBO_IDS.attachPw($(s2))); bindGuide();
+    $('[data-pw]').onclick = async () => {
+      if ($('#pw1').value.length < 8) return toast('新しいパスワードは8文字以上にしてください。', true);
+      if ($('#pw1').value !== $('#pw2').value) return toast('確認用のパスワードが一致しません。', true);
+      try { await S.call('change_password', { current: $('#pw0').value, next: $('#pw1').value }); toast('パスワードを変更しました。'); $('#pw0').value = $('#pw1').value = $('#pw2').value = ''; } catch (e) { APP.fail(e); }
+    };
     $('#gw').onchange = async e => { try { remember(await S.call('teacher_update', { settings: { geminiWeb: e.target.checked } })); toast('保存しました。'); } catch (er) { APP.fail(er); } };
   }
 

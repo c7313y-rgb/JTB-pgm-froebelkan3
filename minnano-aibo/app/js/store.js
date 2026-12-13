@@ -59,6 +59,10 @@ window.AIBO_STORE = (() => {
   const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'x' + Math.random().toString(16).slice(2) + Date.now());
   const code = p => { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let r = p + '-'; for (let i = 0; i < 6; i++) r += a[Math.floor(Math.random() * a.length)]; return r; };
   const fail = m => { throw new Error(m); };
+  const ID = window.AIBO_IDS || { normId: v => String(v || '').trim().toUpperCase(), normKana: v => String(v || '').trim() };
+  const notFound = code => fail(/^T-[A-Z0-9]{6}$/.test(code)
+    ? 'クラスコードが見つかりません。先生に確かめてね。（体験モードでは、先生と同じ端末・同じブラウザで発行したクラスにだけ参加できます）'
+    : 'クラスコードが見つかりません。先生に確かめてね。');
   async function sha(s) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
   function tx(fn) { const db = load() || blank(); const r = fn(db); localStorage.setItem(DB_KEY, JSON.stringify(db)); return r; }
   function me(db) { const w = who.get(); if (!w) fail('ログインが必要です。'); return w; }
@@ -78,7 +82,7 @@ window.AIBO_STORE = (() => {
       if ((p.password || '').length < 8) fail('パスワードは8文字以上にしてください。');
       const pw = await sha('aibo|' + p.password);
       return tx(db => {
-        let sid = (p.schoolId || '').trim().toUpperCase();
+        let sid = ID.normId(p.schoolId);
         if (sid) { if (!db.schools[sid]) fail('学校IDが見つかりません。入力をお確かめください。'); }
         else {
           if (!(p.schoolName || '').trim()) fail('学校名を入力してください。');
@@ -96,7 +100,7 @@ window.AIBO_STORE = (() => {
     async teacher_login(p) {
       const pw = await sha('aibo|' + (p.password || ''));
       return tx(db => {
-        const t = db.teachers[(p.teacherId || '').trim().toUpperCase()];
+        const t = db.teachers[ID.normId(p.teacherId)];
         if (!t || t.pw !== pw) fail('教師IDまたはパスワードがちがいます。');
         who.set({ role: 'teacher', teacherId: t.id });
         return teacherJson(db, t);
@@ -115,14 +119,14 @@ window.AIBO_STORE = (() => {
       return tx(db => { const t = asTeacher(db); if (t.pw !== cur) fail('今のパスワードがちがいます。'); if ((p.next || '').length < 8) fail('新しいパスワードは8文字以上にしてください。'); t.pw = nx; return {}; });
     },
     async room_info(p) {
-      return tx(db => { const t = db.teachers[(p.code || '').trim().toUpperCase()]; if (!t) fail('クラスコードが見つかりません。先生に確かめてね。');
+      return tx(db => { const c = ID.normId(p.code); const t = db.teachers[c]; if (!t) notFound(c);
         const s = db.schools[t.schoolId]; return { code: t.id, schoolName: s.name, level: s.level, teacherName: t.name }; });
     },
     async student_join(p) {
       return tx(db => {
-        const t = db.teachers[(p.code || '').trim().toUpperCase()]; if (!t) fail('クラスコードが見つかりません。先生に確かめてね。');
+        const c = ID.normId(p.code); const t = db.teachers[c]; if (!t) notFound(c);
         const s = db.schools[t.schoolId];
-        let k = (p.kana || '').trim(); if (!/^[ァ-ヶー　 ]+$/.test(k) || k.length > 30) fail('なまえは全角カタカナで入力してね。');
+        let k = ID.normKana(p.kana); if (!/^[ァ-ヶー　 ]+$/.test(k) || k.length > 30) fail('なまえは全角カタカナで入力してね。');
         k = k.replace(/[　 ]+/g, '　');
         let st = Object.values(db.students).find(x => x.teacherId === t.id && x.grade === +p.grade && x.klass === +p.klass && x.seat === +p.seat);
         if (st) { if (st.kana.replace(/　/g, '') !== k.replace(/　/g, '')) fail('この番号は、ほかのなまえで登録されています。先生に伝えてね。'); st.lastSeen = nowIso(); }
@@ -209,7 +213,16 @@ window.AIBO_STORE = (() => {
     }
   };
 
+  // 入力のゆれをそろえてから送る（全角・「ー」・小文字・ハイフンなし・半角カナ・ひらがな）
+  function prep(p) {
+    if (!p || typeof p !== 'object') return p;
+    const q = { ...p };
+    ['code', 'teacherId', 'schoolId'].forEach(k => { if (typeof q[k] === 'string') q[k] = ID.normId(q[k]); });
+    if (typeof q.kana === 'string') q.kana = ID.normKana(q.kana);
+    return q;
+  }
   async function call(name, p = {}) {
+    p = prep(p);
     if (live) return rpcLive(name, p);
     if (!local[name]) throw new Error('unknown: ' + name);
     // 体験モードでも通信している感覚が出るよう、わずかに待つ

@@ -44,7 +44,9 @@ window.UI = (() => {
     return q.createSvgTag({ cellSize: cell, margin: 2, scalable: true });
   }
   // ひらがな → カタカナ（入力をやさしく）
-  const toKana = s => String(s || '').replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/ /g, '　');
+  const toKana = s => window.AIBO_IDS ? window.AIBO_IDS.normKana(s) : String(s || '').replace(/[ぁ-ゖ]/g, c => String.fromCharCode(c.charCodeAt(0) + 0x60)).replace(/ /g, '　');
+  // ID・パスワードの早見表（先生用／生徒用）
+  const idGuide = (audience = 'teacher') => modal(audience === 'student' ? 'クラスコードについて' : 'ID・パスワードの早見表', window.AIBO_IDS.guideHtml(audience), { wide: audience !== 'student' });
   const pad2 = n => String(n).padStart(2, '0');
   // 生徒識別番号の 〇△××（学年・学級・席番）
   const seatCode = s => `${s.grade}${s.klass}${pad2(s.seat)}`;
@@ -89,5 +91,5 @@ window.UI = (() => {
     if (on) { btn.dataset.label = btn.innerHTML; btn.disabled = true; btn.innerHTML = `<span class="spinner ${btn.classList.contains('ghost') || btn.classList.contains('sun') ? 'dark' : ''}"></span>${label ? ' ' + esc(label) : ''}`; }
     else { btn.disabled = false; if (btn.dataset.label) btn.innerHTML = btn.dataset.label; }
   }
-  return { $, $$, esc, rich, plain, toast, modal, confirmBox, confetti, qrSvg, toKana, seatCode, seatLabel, dt, ago, downloadCsv, downloadBlob, resizeImage, copy, robo, empty, fillIllust, busy, pad2 };
+  return { $, $$, esc, rich, plain, toast, modal, idGuide, confirmBox, confetti, qrSvg, toKana, seatCode, seatLabel, dt, ago, downloadCsv, downloadBlob, resizeImage, copy, robo, empty, fillIllust, busy, pad2 };
 })();

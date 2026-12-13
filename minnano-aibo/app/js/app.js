@@ -81,7 +81,17 @@
     [/^studio\/([\w-]+)$/, m => STUDIO.edit(m[1]), 'any']
   ];
 
+  // 画面の切りかえは1つずつ順に行う（前の画面の読みこみが後から終わって、新しい画面を上書きしないように）
+  let routing = false, again = false;
   async function route() {
+    if (routing) { again = true; return; }
+    routing = true;
+    try { await routeOnce(); } finally {
+      routing = false;
+      if (again) { again = false; route(); }
+    }
+  }
+  async function routeOnce() {
     APP.leave();
     const path = decodeURIComponent(location.hash.replace(/^#\/?/, '')).replace(/\?.*$/, '');
     const w = APP.who();

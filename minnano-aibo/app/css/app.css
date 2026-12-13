@@ -292,3 +292,25 @@ td.num,th.num{text-align:center}
   .p-flyer img{max-height:200mm;margin:0 auto;object-fit:contain}
   ruby rt{font-size:6pt}
 }
+
+/* ID・パスワード入力の補助（js/ids.js） */
+.id-input{text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.id-input::placeholder{text-transform:none;letter-spacing:0;font-weight:500}
+.id-hint{display:block;font-size:14px;line-height:1.5;min-height:0;font-weight:700}
+.id-hint:empty{display:none}
+.id-hint.ok{color:#0c6b52} .id-hint.info{color:var(--sub)} .id-hint.warn{color:#b3361a;background:var(--coral-l);border-radius:10px;padding:6px 10px}
+.id-input[aria-invalid=true]{border-color:var(--coral)}
+.pw-wrap{position:relative;display:block}
+.pw-wrap input{width:100%;padding-right:76px}
+.pw-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:36px;padding:0 12px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--navy);font-weight:900;font-size:13px;cursor:pointer}
+.id-card{display:grid;gap:10px;text-align:left;margin:4px auto;max-width:640px}
+.id-row{display:grid;grid-template-columns:96px auto 1fr;gap:12px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:10px 14px}
+.id-row.main{border-color:var(--sun)}
+.id-row .lbl{font-weight:900;color:var(--navy)}
+.id-row .idbox{font-size:28px;padding:4px 12px}
+.id-row .use{font-size:13px;color:var(--sub)}
+@media (max-width:640px){.id-row{grid-template-columns:1fr}}
+.id-guide table{width:100%;border-collapse:collapse;font-size:14px}
+.id-guide th,.id-guide td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.id-guide code{font-weight:900;background:var(--sun-l);padding:1px 6px;border-radius:6px;white-space:nowrap}
+.id-guide ul{padding-left:1.2em}

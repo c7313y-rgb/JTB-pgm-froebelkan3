@@ -75,7 +75,10 @@ window.STUDENT = (() => {
   /* ---------- 参加（ログイン） ---------- */
   async function join(code, next) {
     const w = APP.who();
-    if (w?.role === 'student' && (!code || code.toUpperCase() === w.teacherId)) return APP.go(next === 'studio' ? 'studio' : 's');
+    const ID = window.AIBO_IDS;
+    if (code) code = ID.normId(code);
+    if (w?.role === 'student' && (!code || code === w.teacherId)) return APP.go(next === 'studio' ? 'studio' : 's');
+    let codeErr = '';
     let room = null;
     const opts = (from, to, sel) => Array.from({ length: to - from + 1 }, (_, i) => from + i).map(n => `<option ${n === sel ? 'selected' : ''}>${n}</option>`).join('');
     const draw = () => {
@@ -83,7 +86,8 @@ window.STUDENT = (() => {
         ${UI.robo(room ? `<b>${esc(room.schoolName)}</b>のクラスに参加するよ！` : 'こんにちは！先生のQRコードを読みとるか、クラスコードを入れてね。')}
         <form class="form" id="join" novalidate>
           ${room ? `<input type="hidden" name="code" value="${esc(room.code)}">` : `
-          <label class="field"><span>① クラスコード</span><input type="text" name="code" placeholder="例：T-AB23CD" autocapitalize="characters" autocomplete="off" value="${esc(code || '')}"></label>`}
+          <label class="field"><span>① クラスコード <button type="button" class="link-btn small" data-guide>クラスコードって？</button></span><input type="text" name="code" placeholder="例：T-AB23CD" inputmode="email" value="${esc(code || '')}">
+            <small>先生の画面や紙にある「T-」ではじまる8文字。<b>パスワードはいらないよ。</b></small></label>`}
           <div class="field"><span>${room ? '①' : '②'} 学年・組・番号</span>
             <div class="seat">
               <label>学年<select name="grade">${opts(1, room?.level === 'junior' ? 3 : 6, room?.level === 'junior' ? 1 : 5)}</select></label>
@@ -92,21 +96,27 @@ window.STUDENT = (() => {
             </div></div>
           <label class="field"><span>${room ? '②' : '③'} なまえ（カタカナ）</span><input type="text" name="kana" placeholder="例：ミライ　タロウ" autocomplete="off" maxlength="30">
             <small>ひらがなで入れても、カタカナに直るよ。</small></label>
-          <p class="err" role="alert"></p>
+          <p class="err" role="alert">${esc(codeErr)}</p>
           <button class="btn sun big block" type="submit">はじめる！</button>
-        </form></section>`;
+        </form>
+        ${S.live ? '' : `<p class="note sun small" style="margin-top:14px"><b>体験モード</b>：このブラウザで先生が発行したクラスにだけ参加できます。ほかのタブレットから参加するには「本番モード」の設定が必要です。</p>`}</section>`;
       const f = $('#join');
-      f.kana.addEventListener('blur', () => f.kana.value = UI.toKana(f.kana.value.trim()));
-      if (f.code.type !== 'hidden') f.code.addEventListener('input', () => f.code.value = f.code.value.toUpperCase());
+      f.kana.addEventListener('blur', () => { f.kana.value = UI.toKana(f.kana.value); });
+      if (f.code.type !== 'hidden') window.AIBO_IDS.attachIdHint(f.code, 'class');
+      $('[data-guide]')?.addEventListener('click', () => UI.idGuide('student'));
       f.onsubmit = async e => {
-        e.preventDefault(); f.kana.value = UI.toKana(f.kana.value.trim());
+        e.preventDefault(); f.kana.value = UI.toKana(f.kana.value);
         const err = f.querySelector('.err'); err.textContent = '';
         const v = Object.fromEntries(new FormData(f));
-        if (!v.code.trim()) return err.textContent = 'クラスコードを入れてね。';
-        if (!/^[ァ-ヶー　]+$/.test(v.kana)) return err.textContent = 'なまえはカタカナで入れてね。';
+        v.code = ID.normId(v.code); if (f.code.type !== 'hidden') f.code.value = v.code;
+        if (!v.code) return err.textContent = 'クラスコードを入れてね。';
+        const k = ID.kind(v.code);
+        if (k.kind !== 'teacher') { const m = ID.message('class', k); err.innerHTML = m ? m[1] : 'クラスコードは「T-」ではじまる8文字だよ。'; return f.code.focus?.(); }
+        if (!v.kana) return err.textContent = 'なまえを入れてね（カタカナ）。';
+        if (!ID.isKana(v.kana)) return err.textContent = 'なまえはカタカナで入れてね（漢字・ローマ字は使えないよ）。';
         const btn = f.querySelector('[type=submit]'); busy(btn, true, 'さんかしています…');
         try {
-          const r = await S.call('student_join', { code: v.code.trim(), grade: +v.grade, klass: +v.klass, seat: +v.seat, kana: v.kana });
+          const r = await S.call('student_join', { code: v.code, grade: +v.grade, klass: +v.klass, seat: +v.seat, kana: v.kana });
           S.who.set({ ...(S.who.get() || {}), role: 'student', teacherId: r.student.teacherId, studentId: r.student.id, schoolId: r.student.schoolId,
             grade: r.student.grade, klass: r.student.klass, seat: r.student.seat, kana: r.student.kana, schoolName: r.room.schoolName, level: r.room.level });
           UI.confetti(40); toast(`${r.student.kana} さん、ようこそ！`);
@@ -114,7 +124,7 @@ window.STUDENT = (() => {
         } catch (e2) { err.textContent = e2.message; busy(btn, false); }
       };
     };
-    if (code) { try { room = await S.call('room_info', { code }); } catch (e) { toast(e.message, true); code = ''; } }
+    if (code) { try { room = await S.call('room_info', { code }); } catch (e) { codeErr = e.message; } }
     draw();
   }
 
