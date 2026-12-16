@@ -27,6 +27,7 @@
       ${mode}<span class="spacer"></span>
       <button class="btn ghost small" data-ruby title="ふりがなの表示をきりかえ">${document.body.classList.contains('no-ruby') ? 'ふりがな なし' : 'ふりがな あり'}</button>${right}`;
     $('#topbar [data-logout]')?.addEventListener('click', async () => { if (await UI.confirmBox('ログアウト', 'この端末からログアウトしますか？（書いた内容は保存されています）', 'ログアウト')) APP.logout(); });
+    window.PWA?.mount($('#topbar'));
     $('#topbar [data-ruby]').onclick = () => { document.body.classList.toggle('no-ruby'); localStorage.setItem('aibo.noruby', document.body.classList.contains('no-ruby') ? '1' : ''); topbar(); };
   }
   APP.topbar = topbar;
@@ -57,8 +58,11 @@
       </div>
       ${S.live ? '' : `<div class="note sun" style="margin-top:18px"><b>体験モードで動いています。</b>　データはこのブラウザの中だけに保存されます。
         同じブラウザで<b>先生のタブ</b>と<b>生徒のタブ</b>を別々に開くと、「生徒の回答が先生の画面に集まる」流れをそのまま試せます。
+        ${window.PWA?.standalone() ? '<br><span class="small">※ スマホ・タブレットのアプリ表示は画面が1つなので、先生と生徒を同時に試すときは、PCのブラウザ（またはPCのアプリ表示で新しいウィンドウ）を使ってください。</span>' : ''}
         <button class="link-btn" data-reset>体験データを消す</button></div>`}
+      ${window.PWA ? PWA.card() : ''}
       <p class="small muted center" style="margin-top:22px"><a href="${esc(window.AIBO_APP_CONFIG.lpUrl)}">← 学校向けプログラムの案内ページ（LP）へ</a></p>`;
+    window.PWA?.bindCard();
     $('[data-reset]')?.addEventListener('click', async () => { if (await UI.confirmBox('体験データを消す', 'このブラウザに保存された体験用のデータ（ID・回答・作品）をすべて消します。', '消す')) { S.resetDemo(); toast('消しました。'); route(); } });
   }
 
