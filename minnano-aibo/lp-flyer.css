@@ -6,21 +6,12 @@
 .fd-prompt{margin-top:16px;font-size:14px}.fd-prompt summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .fd-prompt pre,#flyer-prompt{white-space:pre-wrap;font-family:inherit;font-size:14px;line-height:1.8;background:#f0f7f9;border:1px dashed #7b9eae;border-radius:8px;padding:14px 16px;margin:6px 0 0}
 .fd-edit{margin-top:16px;border-top:1px dashed var(--line);padding-top:8px}.fd-edit summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;font-size:15px}
-.tagset{border:0;padding:0;margin:0 0 16px}.tagset legend{font-size:13px;font-weight:900;letter-spacing:.06em;margin-bottom:8px;padding:0}
-.tag-row{display:flex;flex-wrap:wrap;gap:8px}
-.tag-chip{margin:0;display:inline-flex;cursor:pointer;font-weight:700}
-.tag-chip input{position:absolute;opacity:0;width:1px;height:1px}
-.tag-chip span{display:inline-flex;align-items:center;min-height:42px;padding:7px 15px;border:1.5px solid #93abb7;border-radius:999px;background:white;font-size:14px;color:var(--ink);margin:0;transition:background .15s,transform .1s}
-.tag-chip span:before{content:'＃';color:#7b9eae;margin-right:2px;font-weight:900}
-.tag-chip input:checked+span{background:var(--ink);border-color:var(--ink);color:white}
-.tag-chip input:checked+span:before{color:var(--yellow)}
-.tag-chip input:focus-visible+span{outline:3px solid #e37030;outline-offset:2px}
-.tag-chip:hover span{transform:translateY(-1px)}
 /* チラシ */
 .flyer2{--accent:#e8553e;--paper2:#fffaf0;max-width:520px;margin:auto;background:var(--paper2);border:1px solid #9db4be;box-shadow:6px 7px 0 #173d5914;overflow:hidden;animation:flyerIn .35s ease}
 @keyframes flyerIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
-.flyer2.tone-gentle{--accent:#3f9b7a;--paper2:#f6fbf4}
-.flyer2.tone-info{--accent:#173d59;--paper2:#ffffff}
+.flyer2.reg-shotengai{--accent:#e8553e;--paper2:#fffaf0}
+.flyer2.reg-port{--accent:#1f7fb4;--paper2:#f5fbff}
+.flyer2.reg-satoyama{--accent:#3f9b7a;--paper2:#f6fbf4}
 .flyer2-photo{position:relative;margin:0;aspect-ratio:4/3;background:#dfe9ec}
 .flyer2-photo img{width:100%;height:100%;object-fit:cover}
 .flyer2-photo figcaption{position:absolute;bottom:6px;left:8px;color:white;background:#173d59d9;padding:2px 8px;font-size:10px}
@@ -28,14 +19,32 @@
 .flyer2-eyebrow{margin:0;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--accent)}
 .flyer2-eyebrow span{color:var(--muted);font-weight:700;letter-spacing:.04em}
 .flyer2 h3{font-family:var(--display);font-weight:400;font-size:clamp(22px,2.4vw,28px);line-height:1.55;margin:10px 0 4px}
-.tone-gentle .flyer2 h3,.flyer2.tone-gentle h3{font-family:var(--body);font-weight:900}
 .flyer2-en{margin:0;font-size:14px;font-weight:700;color:var(--accent);font-style:italic}
 .flyer2 p{font-size:14px;line-height:1.9}
-.flyer2-info{margin:12px 0 0;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
+.flyer2-unused{margin:12px 0 0;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden}
 .flyer2-info div{display:grid;grid-template-columns:7em 1fr;border-top:1px solid var(--line)}.flyer2-info div:first-child{border-top:0}
 .flyer2-info dt{background:var(--ink);color:white;font-size:12px;font-weight:900;padding:6px 10px}.flyer2-info dd{margin:0;font-size:12px;padding:6px 10px}
 .flyer2-cta{font-weight:900;color:white;background:var(--accent);padding:9px 14px;border-radius:8px;font-size:14px!important}
-.tone-excite .flyer2-cta{transform:rotate(-1deg)}
+.flyer2-cta{transform:rotate(-.6deg)}
+.flyer2-q{background:white;border:1.5px dashed var(--accent);border-radius:8px;padding:8px 12px;font-size:13px!important;line-height:1.7!important}.flyer2-q span{font-size:11px;color:var(--muted)}
+.flyer2-meta{font-size:11px!important;line-height:1.7!important;border-top:1px solid var(--line);padding-top:8px;margin-top:12px;color:var(--muted)}
 .flyer2-note{font-size:10px!important;color:var(--muted);margin-top:10px}
 @media(max-width:850px){.fd-grid{grid-template-columns:1fr}.flyer-demo{padding:18px}}
 @media print{.flyer2{box-shadow:none;max-width:none}.flyer2-photo figcaption{background:#173d59}}
+
+/* 「伝えたいことを整理する」タブ選択フォーム */
+.fd-h{font-size:20px;margin:0}.fd-sub{font-size:13px;color:var(--muted);margin:6px 0 14px}
+.fgroup{padding:12px 0;border-bottom:1px dashed var(--line)}.fgroup:first-child{padding-top:4px}
+.flabel{font-size:14px;font-weight:900;margin:0 0 8px}
+.ftabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:2px solid var(--ink)}
+.ftab{border:1.5px solid #93abb7;border-bottom:0;margin:0 4px -2px 0;background:#eef5f7;border-radius:9px 9px 0 0;padding:7px 12px;min-height:40px;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.ftab[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:white}
+.ftab-custom{background:white;border-style:dashed}
+.ftab:focus-visible{outline:3px solid #e37030;outline-offset:1px}
+.fsel-text{margin:0;background:#f7fafb;border:1.5px solid #c9d8de;border-top:0;border-radius:0 0 8px 8px;padding:10px 12px;font-size:14px;line-height:1.8;min-height:46px}
+textarea.fsel-input{margin-top:0!important;border-top:0!important;border-radius:0 0 8px 8px!important;min-height:64px!important;font-size:14px!important}
+.fd-hint{font-size:12px;color:#b5462f;font-weight:700;margin:10px 0 0}
+[data-apply]{margin-top:14px}
+[data-apply].pulse{animation:applyPulse 1.2s ease-in-out infinite}
+@keyframes applyPulse{0%,100%{box-shadow:3px 4px 0 var(--ink)}50%{box-shadow:3px 4px 0 var(--ink),0 0 0 6px #ffe34c88}}
+@media(prefers-reduced-motion:reduce){[data-apply].pulse{animation:none}.flyer2{animation:none}}
