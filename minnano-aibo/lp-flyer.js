@@ -29,12 +29,6 @@
     'satoyama-nature': ['朝もやの棚田に、会いにいこう', '山の斜面にかさなる棚田と、古い家なみ。季節ごとに表情がかわる、里山の景色です。', '季節でかわる棚田の景色'],
     'satoyama-festival': ['ちょうちんが照らす、秋の村まつり', '実りに感謝する秋のおまつり。神社への石段にちょうちんが灯り、紅葉の中を人びとが行き来します。', '実りに感謝するおまつり']
   };
-  const ALT = {
-    'shotengai-walk': '商店街のパン屋さんを訪ねる', 'satoyama-walk': '里山の川辺で白いサギを見つける', 'port-walk': '港の朝市で魚を見せてもらう',
-    'shotengai-food': '商店街の店先にならぶ総菜のイメージ', 'shotengai-craft': '工房の作業台と藍染めの布のイメージ', 'shotengai-nature': '川ぞいの桜並木の商店街のイメージ', 'shotengai-festival': 'ちょうちんが灯る夏まつりの商店街のイメージ',
-    'port-food': '港の市場で氷の上にならぶ魚のイメージ', 'port-craft': '港で漁網を直す手元のイメージ', 'port-nature': '朝日の海と島のイメージ', 'port-festival': '大漁旗をつけた船がならぶ港のイメージ',
-    'satoyama-food': '里山の直売所にならぶ野菜のイメージ', 'satoyama-craft': '竹かごを編む手元のイメージ', 'satoyama-nature': '山あいの棚田と家なみのイメージ', 'satoyama-festival': '石段にちょうちんが灯る秋の神社のイメージ'
-  };
   const QUESTIONS = {
     walk: ['この道でいちばん好きな場所はどこですか？', 'どの時間に歩くのがおすすめですか？', '昔と今で、この道のどこが変わりましたか？'],
     food: ['いちばんのおすすめは何ですか？', 'おいしく食べるコツを教えてください。', '材料はどこから来ていますか？'],
@@ -81,11 +75,12 @@
   // 画像テーブル（flyer-images.js）。全組み合わせに、予め用意した画像を1枚ずつ割り当てる。
   function imageFor(last) {
     const key = `${last.region}-${last.fact}-${last.audience}`;
-    const table = window.AIBO_FLYER_IMAGES || {};
-    if (table[key]) return {key, ...table[key]};
-    const walk = last.fact === 'walk', family = ['family', 'tourist'].includes(last.audience);
-    const scene = `${last.region}-${last.fact}`;
-    return {key, src: `media/flyer/${walk ? `${scene}-${family ? 'family' : 'friends'}.webp` : `${scene}.jpg`}`, alt: ALT[scene]};
+    const entry = window.AIBO_FLYER_IMAGES?.[key];
+    return {
+      key,
+      src: entry?.src || `media/flyer/combo/${key}.webp`,
+      alt: entry?.alt || `${reg(last)[1]}で${chm(last)[1]}を楽しむ${aud(last)[1]}`
+    };
   }
 
   function options({last}) {
@@ -123,7 +118,7 @@
 
   function flyerHtml(o) {
     return `<article class="flyer2 reg-${o.region}" data-key="${o.key}">
-      <figure class="flyer2-photo"><img src="${esc(o.image)}" alt="${esc(o.alt)}"><figcaption>AI生成イメージ</figcaption></figure>
+      <figure class="flyer2-photo"><img src="${esc(o.image)}" alt="${esc(o.alt)}" width="1120" height="560"><figcaption>AI生成イメージ</figcaption></figure>
       <div class="flyer2-body">
         <p class="flyer2-eyebrow">${esc(o.place)}　×　${esc(o.charm)}</p>
         <h3>${esc(o.title)}</h3>${o.en ? `<p class="flyer2-en">${esc(o.en)}</p>` : ''}
@@ -215,7 +210,7 @@
       <div class="fd-left"><h3 class="fd-h">伝えたいことを整理する</h3><div id="fd-form"></div></div>
       <div class="fd-out"><div id="fd-flyer"></div>
         <details class="fd-prompt"><summary>このチラシの「AIへのお願い」を見る</summary><pre id="fd-prompt"></pre></details>
-        <p class="fd-note">イメージ画像は「地域・テーマ」×「伝えたい魅力」×「届けたい相手」の組み合わせ（全75通り）ごとに予め用意した画像から表示します。そのほかの項目は、チラシの文章に反映されます。</p>
+        <p class="fd-note">「地域・テーマ」「伝えたい魅力」「届けたい相手」を変えると、更新時にイラストも変わります。質問・見出し・メッセージ・出典はチラシの文章に反映されます。</p>
       </div></div>`;
     mountForm(root.querySelector('#fd-form'), {
       id: 'demo', preview: root.querySelector('#fd-flyer'), prompt: root.querySelector('#fd-prompt')

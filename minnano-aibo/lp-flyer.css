@@ -39,14 +39,15 @@
 .flyer2-body .flyer2-cta{background:var(--accent);color:#fff;font-weight:900;padding:10px 14px;border-radius:7px;line-height:1.65}
 .flyer2-body .flyer2-meta{font-size:.875rem;border-top:1px solid var(--line);padding-top:10px}
 .flyer2-body .flyer2-note{font-size:.75rem;color:var(--muted);margin-top:7px}
-[data-group="fact"] .ftabs{display:grid;grid-template-columns:repeat(3,1fr)}
+[data-group="fact"] .ftab{flex:1 1 29%}
 .flyer2-body h3,.flyer2-body .flyer2-cta{text-wrap:balance}
 @container (max-width:530px){
-  [data-group="audience"] .ftabs{display:grid;grid-template-columns:repeat(3,1fr)}
+  [data-group="audience"] .ftab{flex:1 1 29%}
   .ftab{padding-inline:6px}
 }
 @container (max-width:410px){
-  .ftabs,[data-group="fact"] .ftabs,[data-group="audience"] .ftabs{display:grid;grid-template-columns:repeat(2,1fr)}
+  .ftabs{display:grid;grid-template-columns:repeat(2,1fr)}
+  .ftab:last-child:nth-child(odd){grid-column:1/-1}
   .ftab{min-height:44px;padding-inline:3px}
   .flyer2-body{padding:16px}
 }
