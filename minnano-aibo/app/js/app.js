@@ -68,6 +68,8 @@
     [/^login$/, () => TEACHER.login()],
     [/^t$/, () => TEACHER.materials(), 'teacher'],
     [/^t\/unit\/([\w-]+)$/, m => TEACHER.unit(m[1]), 'teacher'],
+    [/^t\/guide$/, () => GUIDEVIEW.index(), 'teacher'],
+    [/^t\/guide\/([\w-]+)$/, m => GUIDEVIEW.unit(m[1]), 'teacher'],
     [/^t\/class$/, () => TEACHER.classroom(), 'teacher'],
     [/^t\/tests$/, () => TEACHER.tests(), 'teacher'],
     [/^t\/test\/([\w-]+)$/, m => TEACHER.test(m[1]), 'teacher'],

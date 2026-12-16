@@ -1,5 +1,5 @@
 {
-  "notice_ja": "写真・動画は活用シーンのイメージとして使用する実写ストック素材です。本プログラムの実施校・参加者を撮影したものではありません。",
+  "notice_ja": "写真・動画は活用シーンのイメージとして使用する実写ストック素材です。本プログラムの実施校・参加者を撮影したものではありません。 地域共創・チラシ体験のイメージ画像（media/flyer/）は、体験用の出力例としてAIで生成したもので、実在の場所・人物ではありません。",
   "license_summary_ja": "Pexelsの無料ライセンスでウェブサイトおよび広告利用・編集が許可されています。人物・ブランドが本プログラムを推奨しているとの表現は行いません。",
   "assets": [
     {
@@ -125,6 +125,210 @@
       "dimensions": [
         720,
         1280
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/port-craft.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: port-craft",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Documentary photo close-up of weathered fisherman hands mending a green fishing net on a Japanese harbor pier, colorful buoys and ropes, morning light, 50mm lens, natural colors, no faces, no readable text",
+      "bytes": 155267,
+      "sha256": "ebd2783d87d7d40e6684eb4f0630d2e4e226dbd7e0270c2b66f3b047c2b7ade1",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/port-festival.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: port-festival",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Photo of a Japanese harbor festival, fishing boats decorated with colorful big-catch flags and streamers floating on the water, bright blue sky, 35mm lens, festive mood, people tiny and far away, no readable text",
+      "bytes": 155396,
+      "sha256": "d9a9ec24e370d2c9565533c351af2360f7b78c2f69d2786c37de01cf8a9967a4",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/port-food.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: port-food",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Documentary photo of fresh whole sea bream, mackerel and squid neatly arranged on crushed ice in a wooden box at a Japanese fishing port market, fishing boats blurred in the background, morning light, 50mm lens, no people, no readable text",
+      "bytes": 137435,
+      "sha256": "7569eac949cadf1602e3fb7417ecf076085f281a0e4747e0cbc29de18359c6f4",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/port-nature.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: port-nature",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Landscape photo of a small Japanese fishing port at sunrise, calm turquoise sea, wooden fishing boats, green islands on the horizon, golden light, 24mm lens, natural colors, no people, no readable text",
+      "bytes": 91164,
+      "sha256": "3b39c433d652950d12c66c9f5c1ce4840a617bc8ded02e82d313569eb50d2a3d",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/satoyama-craft.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: satoyama-craft",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Documentary photo close-up of artisan hands weaving a bamboo basket in a rustic Japanese farmhouse workshop, bamboo strips, warm natural light, 50mm lens, shallow depth of field, no faces, no readable text",
+      "bytes": 136919,
+      "sha256": "805b335b060edacb50589f4fd4b60b8caa00a92e94f6f8a4430cc1ec42d012ec",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/satoyama-festival.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: satoyama-festival",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Photo of a rural Japanese Shinto shrine at dusk in autumn, vermilion torii gate at the top of mossy stone steps lined with glowing paper lanterns, red maple leaves, cedar trees, 35mm lens, no people, no readable text",
+      "bytes": 194166,
+      "sha256": "a6627c996188f61e4b2fd89567db85fad7e44a4cbed73652890910033a636ff1",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/satoyama-food.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: satoyama-food",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Documentary photo of a roadside farm stand in a Japanese mountain village, freshly harvested rice bundles, persimmons, sweet potatoes and vegetables in wooden crates, terraced rice fields behind, autumn light, 35mm lens, no people, no readable text",
+      "bytes": 161915,
+      "sha256": "e618e3c1ed27802ddb82ed2e325c1a2fc7511fd9d08c341aa662ccb643abfebd",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/satoyama-nature.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: satoyama-nature",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Landscape photo of terraced rice fields in a Japanese mountain village at dawn, morning mist, old thatched-roof farmhouses, lush green, 24mm lens, natural colors, no people, no readable text",
+      "bytes": 151904,
+      "sha256": "410983e105fc56272107a060befb6044f03348913f139795a977fda2a4233bbf",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/shotengai-craft.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: shotengai-craft",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Documentary photo of a small traditional craft workshop facing an old Japanese shopping street, hand-dyed indigo cloth hanging, wooden tools on a workbench, close-up of craftsman hands only, soft window light, 50mm lens, natural colors, no faces, no readable text",
+      "bytes": 115143,
+      "sha256": "a3212e93585396d28129bb4a3461ae8b7e50eefd482c75c1551c26b380aa0568",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/shotengai-festival.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: shotengai-festival",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Photo of a Japanese shopping arcade on a summer festival evening before crowds arrive, rows of glowing red and white paper lanterns overhead, small food stalls with steam, warm bokeh lights, empty street, 35mm lens, no people, no readable text",
+      "bytes": 163912,
+      "sha256": "8986e6494f37b59584b994f57b1b0e7656002c26a949fddd3fc02d445c2bec7a",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/shotengai-food.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: shotengai-food",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Documentary photo inside a nostalgic Japanese covered shopping arcade, a small family shop counter with freshly fried croquettes and local vegetables in bamboo baskets, warm lantern light, shallow depth of field, 35mm lens, natural colors, no people, no readable text",
+      "bytes": 154688,
+      "sha256": "7f91b6e6c32439b4b4fcdcfd91e1f2ff84d8047db0879548c7aed3ab51e6fb5f",
+      "dimensions": [
+        1024,
+        768
+      ]
+    },
+    {
+      "license": "AI-generated (Segmind Vega + VegaRT LCM, Apache-2.0)",
+      "verified_on": "2026-12-16",
+      "usage": "LP free-experience flyer sample images; illustrative, not real places or people.",
+      "file": "flyer/shotengai-nature.jpg",
+      "creator": "Edutex（画像生成AIで生成）",
+      "title": "Flyer sample image: shotengai-nature",
+      "source_url": "https://huggingface.co/segmind/Segmind-Vega",
+      "modifications": "Generated 1024x768 (4 steps, LCM); decoded with TAESDXL (MIT); JPEG q82.",
+      "description": "Photo of a quiet retro Japanese shopping street lined with blooming cherry trees and flower planters along a small canal, clear spring morning, blue sky, 35mm lens, natural colors, no people, no readable text",
+      "bytes": 182698,
+      "sha256": "53c7f01423d96242ee8cd8700b057cda0293962d11981c576018fd36ed6569b2",
+      "dimensions": [
+        1024,
+        768
       ]
     }
   ]

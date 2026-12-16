@@ -1,0 +1,34 @@
+/* 授業進行書（2026-12-16） */
+.bd-s1{border-color:var(--s1)!important}.bd-s2{border-color:var(--s2)!important}.bd-s3{border-color:var(--s3)!important}.bd-s4{border-color:var(--s4)!important}.bd-sr{border-color:var(--sr)!important}
+.bg-s1{background:var(--s1)}.bg-s2{background:var(--s2)}.bg-s3{background:var(--s3)}.bg-s4{background:var(--s4)}.bg-sr{background:var(--sr)}
+.g-hero{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;background:#fff;border:2px solid var(--line);border-radius:var(--r-l);padding:20px 24px;margin-bottom:20px;box-shadow:var(--shadow)}
+.g-hero h1{margin:6px 0}.g-hero p{margin:0}.g-hero-side{flex:none}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.g-plans ol{margin:6px 0 4px;padding-left:1.4em}.g-plans h3{display:flex;gap:8px;align-items:center}
+.g-top{margin-bottom:18px}.g-top ul{margin:0;padding-left:1.2em}
+.g-timeline{display:flex;flex-direction:column;gap:10px;margin:8px 0 22px}
+.g-step{display:grid;grid-template-columns:150px 1fr;gap:14px;background:#fff;border-left:8px solid;border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);break-inside:avoid}
+.g-time b{display:block;font-size:15px}.g-time span{display:block;font-weight:900;color:var(--navy)}.g-time small{color:var(--sub)}
+.g-do{margin:0 0 6px;padding-left:1.2em}
+.g-say{background:var(--sun-l);border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:700;display:flex;gap:8px}
+.g-qs{background:#fff;border-radius:var(--r);padding:12px 16px 12px 2.2em;border:2px solid var(--line)}.g-qs li{margin:6px 0}
+.g-ex{color:#1a6e57;background:var(--mint-l);border-radius:8px;padding:4px 8px;margin-top:4px}
+.g-board{background:#1f4b3d;color:#fff;border-radius:12px;padding:12px 16px;font-weight:700;border:6px solid #8a6a3d}.g-board p{margin:4px 0}
+.g-pit dt{font-weight:900;margin-top:6px}.g-pit dd{margin:2px 0 6px 1em}
+.g-box{background:#fff;border:2px solid var(--line);border-radius:var(--r);padding:12px 16px}.g-box h4{margin:0 0 6px;font-size:17px}.g-box ul,.g-box ol{margin:0;padding-left:1.3em}
+.g-box.ok{border-color:var(--ok)}.g-box.ok h4{color:var(--ok)}.g-box.ask{border-color:var(--s3)}.g-box.ask h4{color:#a86a00}.g-box.ng{border-color:var(--ng)}.g-box.ng h4{color:var(--ng)}
+.g-safety{margin:8px 0}
+/* 授業モード */
+.g-present{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column;padding:14px clamp(14px,3vw,34px);overflow:auto}
+.g-p-top{display:flex;align-items:center;gap:10px;font-size:18px}.g-p-top .spacer{flex:1}
+.g-p-bar{display:flex;gap:4px;margin:12px 0 16px}.g-p-bar span{color:#fff;font-weight:900;font-size:13px;padding:6px 8px;border-radius:8px;opacity:.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-p-bar span.now{opacity:1;outline:3px solid var(--navy)}.g-p-bar span.past{opacity:.6}
+.g-p-main{flex:1;display:grid;grid-template-columns:minmax(260px,.8fr) 1.4fr;gap:26px;align-items:start}
+.g-p-phase{font-size:26px;font-weight:900;margin:0}.g-p-phase small{font-size:15px;color:var(--sub)}
+.g-p-timer{font-size:clamp(64px,11vw,128px);font-weight:900;line-height:1.1;color:var(--navy);font-variant-numeric:tabular-nums}
+.g-p-timer.soon{color:#c77d00}.g-p-timer.over{color:var(--ng)}
+.g-p-say{font-size:clamp(20px,2.4vw,28px);font-weight:900;background:#fff;border-left:10px solid var(--sun);border-radius:14px;padding:14px 18px;margin:0 0 12px;box-shadow:var(--shadow);line-height:1.6}
+.g-p-do{font-size:18px;margin:6px 0}.g-p-point{background:var(--mint-l);border-radius:12px;padding:10px 14px;font-weight:700}
+.g-p-nav{display:flex;justify-content:space-between;margin-top:16px}
+@media(max-width:760px){.g-step{grid-template-columns:1fr}.g-p-main{grid-template-columns:1fr}.g-hero{flex-direction:column}}
+@media print{.p-guide .g-step{box-shadow:none;border:1px solid #999;border-left:6px solid #555}.p-guide .g-say{background:#f5f5f5}.p-guide .g-board{background:#fff;color:#000;border:2px solid #555}.p-guide h2{font-size:14pt;margin-top:10px}.p-guide .card{border:1px solid #bbb;box-shadow:none;padding:8px}.p-guide .grid{display:block}.p-guide .row{display:none}.p-guide .g-box{margin-bottom:6px}}

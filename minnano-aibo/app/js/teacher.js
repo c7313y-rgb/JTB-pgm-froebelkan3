@@ -23,7 +23,7 @@ window.TEACHER = (() => {
   async function me() { const t = await S.call('teacher_me'); remember(t); return t; }
 
   function tabs(cur) {
-    const items = [['t', '📚', '教材をえらぶ・配る'], ['t/class', '🧑‍🤝‍🧑', 'クラス（生徒の入口）'], ['t/tests', '✅', 'テスト'], ['t/studio', '🎨', 'チラシ制作AIスタジオ'], ['t/settings', '⚙️', '設定']];
+    const items = [['t', '📚', '教材をえらぶ・配る'], ['t/guide', '📖', '授業進行書'], ['t/class', '🧑‍🤝‍🧑', 'クラス（生徒の入口）'], ['t/tests', '✅', 'テスト'], ['t/studio', '🎨', 'チラシ制作AIスタジオ'], ['t/settings', '⚙️', '設定']];
     return `<nav class="tabs" aria-label="先生のメニュー">${items.map(([h, i, l]) => `<a class="tab" href="#/${h}" ${cur === h ? 'aria-current="page"' : ''}><span aria-hidden="true">${i}</span>${l}</a>`).join('')}</nav>`;
   }
 
@@ -145,6 +145,7 @@ window.TEACHER = (() => {
         <div class="step"><span class="n">2</span><div><b>配り方をえらぶ</b><p><b>タブレット</b>：スイッチをON　／　<b>紙</b>：「印刷」</p></div></div>
         <div class="step"><span class="n">3</span><div><b>回答を見る</b><p>「回答を見る」で、生徒の記入がリアルタイムで集まります。</p></div></div>
       </div>
+      <div class="note sun" style="margin-bottom:14px"><b>📖 授業進行書</b>　各セクションの時間配分・発問と声かけの例・まとめ方を用意しました。「授業モード」ならタイマーつきで次の声かけを表示します。　<a class="btn small" href="#/t/guide">進行書を開く</a></div>
       <div class="row between" style="margin-bottom:14px">
         <div class="muted small">参加中の生徒：<b>${t.studentCount}</b> / ${t.studentLimit}人　｜　印刷：${t.printsUsed} / ${t.printQuota}回</div>
         <a class="btn sun" href="#/t/class">📱 生徒の入口（QRコード）を表示</a>
@@ -160,6 +161,7 @@ window.TEACHER = (() => {
               <span class="acts">
                 <label class="toggle" title="生徒のタブレットにこのセクションを表示"><input type="checkbox" data-open="${u.id}" ${open.has(u.id) ? 'checked' : ''}><span class="sw"></span><span>タブレットで配る</span></label>
                 <button class="btn ghost small" data-print="${u.id}">🖨 印刷</button>
+                <a class="btn ghost small" href="#/t/guide/${u.id}" title="時間配分・発問・声かけ・まとめ方">📖 進行書</a>
                 <a class="btn small" href="#/t/unit/${u.id}">回答を見る</a>
               </span></li>`; }).join('')}
           </ul>
@@ -191,6 +193,7 @@ window.TEACHER = (() => {
           <button class="btn ${view === 'q' ? '' : 'ghost'} small" data-view="q">問題ごとに見る</button>
           <button class="btn ${view === 't' ? '' : 'ghost'} small" data-view="t">一覧表で見る</button>
           <button class="btn ghost small" data-preview>📄 内容を確認（解答例つき）</button>
+          <a class="btn sun small" href="#/t/guide/${u.id}">📖 授業進行書</a>
         </div>
         <div class="row"><span class="small muted" id="live">● 4秒ごとに自動更新</span><button class="btn ghost small" data-csv>CSVで保存</button><button class="btn ghost small" data-print>🖨 印刷</button></div>
       </div>
