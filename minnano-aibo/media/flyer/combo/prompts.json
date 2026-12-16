@@ -1,0 +1,452 @@
+[
+ {
+  "key": "shotengai-walk-family",
+  "file": "media/flyer/combo/shotengai-walk-family.webp",
+  "alt": "商店街のパン屋さんを訪ねる（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a cozy Japanese shopping arcade street near a train station, a small bakery with fresh bread in the window, the friendly baker at the door. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "shotengai-walk-friends",
+  "file": "media/flyer/combo/shotengai-walk-friends.webp",
+  "alt": "商店街のパン屋さんを訪ねる（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a cozy Japanese shopping arcade street near a train station, a small bakery with fresh bread in the window, the friendly baker at the door. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "shotengai-walk-tourist",
+  "file": "media/flyer/combo/shotengai-walk-tourist.webp",
+  "alt": "商店街のパン屋さんを訪ねる（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a cozy Japanese shopping arcade street near a train station, a small bakery with fresh bread in the window, the friendly baker at the door. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "shotengai-walk-visitor",
+  "file": "media/flyer/combo/shotengai-walk-visitor.webp",
+  "alt": "商店街のパン屋さんを訪ねる（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a cozy Japanese shopping arcade street near a train station, a small bakery with fresh bread in the window, the friendly baker at the door. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "shotengai-walk-newcomer",
+  "file": "media/flyer/combo/shotengai-walk-newcomer.webp",
+  "alt": "商店街のパン屋さんを訪ねる（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a cozy Japanese shopping arcade street near a train station, a small bakery with fresh bread in the window, the friendly baker at the door. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "shotengai-food-family",
+  "file": "media/flyer/combo/shotengai-food-family.webp",
+  "alt": "商店街の店先にならぶ総菜（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade with a butcher shop selling hand-made croquettes and a greengrocer with fresh vegetables, smiling shopkeepers. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "shotengai-food-friends",
+  "file": "media/flyer/combo/shotengai-food-friends.webp",
+  "alt": "商店街の店先にならぶ総菜（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade with a butcher shop selling hand-made croquettes and a greengrocer with fresh vegetables, smiling shopkeepers. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "shotengai-food-tourist",
+  "file": "media/flyer/combo/shotengai-food-tourist.webp",
+  "alt": "商店街の店先にならぶ総菜（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade with a butcher shop selling hand-made croquettes and a greengrocer with fresh vegetables, smiling shopkeepers. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "shotengai-food-visitor",
+  "file": "media/flyer/combo/shotengai-food-visitor.webp",
+  "alt": "商店街の店先にならぶ総菜（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade with a butcher shop selling hand-made croquettes and a greengrocer with fresh vegetables, smiling shopkeepers. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "shotengai-food-newcomer",
+  "file": "media/flyer/combo/shotengai-food-newcomer.webp",
+  "alt": "商店街の店先にならぶ総菜（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade with a butcher shop selling hand-made croquettes and a greengrocer with fresh vegetables, smiling shopkeepers. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "shotengai-craft-family",
+  "file": "media/flyer/combo/shotengai-craft-family.webp",
+  "alt": "工房の作業台と藍染めの布（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a small indigo-dyeing workshop on a Japanese shopping street, indigo cloth hanging to dry, a craftsperson dipping cloth into a dye vat. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "shotengai-craft-friends",
+  "file": "media/flyer/combo/shotengai-craft-friends.webp",
+  "alt": "工房の作業台と藍染めの布（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a small indigo-dyeing workshop on a Japanese shopping street, indigo cloth hanging to dry, a craftsperson dipping cloth into a dye vat. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "shotengai-craft-tourist",
+  "file": "media/flyer/combo/shotengai-craft-tourist.webp",
+  "alt": "工房の作業台と藍染めの布（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a small indigo-dyeing workshop on a Japanese shopping street, indigo cloth hanging to dry, a craftsperson dipping cloth into a dye vat. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "shotengai-craft-visitor",
+  "file": "media/flyer/combo/shotengai-craft-visitor.webp",
+  "alt": "工房の作業台と藍染めの布（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a small indigo-dyeing workshop on a Japanese shopping street, indigo cloth hanging to dry, a craftsperson dipping cloth into a dye vat. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "shotengai-craft-newcomer",
+  "file": "media/flyer/combo/shotengai-craft-newcomer.webp",
+  "alt": "工房の作業台と藍染めの布（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a small indigo-dyeing workshop on a Japanese shopping street, indigo cloth hanging to dry, a craftsperson dipping cloth into a dye vat. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "shotengai-nature-family",
+  "file": "media/flyer/combo/shotengai-nature-family.webp",
+  "alt": "川ぞいの桜並木の商店街（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping street along a small river lined with cherry blossom trees in full bloom and flower planters. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "shotengai-nature-friends",
+  "file": "media/flyer/combo/shotengai-nature-friends.webp",
+  "alt": "川ぞいの桜並木の商店街（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping street along a small river lined with cherry blossom trees in full bloom and flower planters. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "shotengai-nature-tourist",
+  "file": "media/flyer/combo/shotengai-nature-tourist.webp",
+  "alt": "川ぞいの桜並木の商店街（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping street along a small river lined with cherry blossom trees in full bloom and flower planters. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "shotengai-nature-visitor",
+  "file": "media/flyer/combo/shotengai-nature-visitor.webp",
+  "alt": "川ぞいの桜並木の商店街（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping street along a small river lined with cherry blossom trees in full bloom and flower planters. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "shotengai-nature-newcomer",
+  "file": "media/flyer/combo/shotengai-nature-newcomer.webp",
+  "alt": "川ぞいの桜並木の商店街（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping street along a small river lined with cherry blossom trees in full bloom and flower planters. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "shotengai-festival-family",
+  "file": "media/flyer/combo/shotengai-festival-family.webp",
+  "alt": "ちょうちんが灯る夏まつりの商店街（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade summer festival at dusk, rows of glowing paper lanterns, food stalls, people in yukata. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "shotengai-festival-friends",
+  "file": "media/flyer/combo/shotengai-festival-friends.webp",
+  "alt": "ちょうちんが灯る夏まつりの商店街（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade summer festival at dusk, rows of glowing paper lanterns, food stalls, people in yukata. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "shotengai-festival-tourist",
+  "file": "media/flyer/combo/shotengai-festival-tourist.webp",
+  "alt": "ちょうちんが灯る夏まつりの商店街（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade summer festival at dusk, rows of glowing paper lanterns, food stalls, people in yukata. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "shotengai-festival-visitor",
+  "file": "media/flyer/combo/shotengai-festival-visitor.webp",
+  "alt": "ちょうちんが灯る夏まつりの商店街（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade summer festival at dusk, rows of glowing paper lanterns, food stalls, people in yukata. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "shotengai-festival-newcomer",
+  "file": "media/flyer/combo/shotengai-festival-newcomer.webp",
+  "alt": "ちょうちんが灯る夏まつりの商店街（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese shopping arcade summer festival at dusk, rows of glowing paper lanterns, food stalls, people in yukata. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "port-walk-family",
+  "file": "media/flyer/combo/port-walk-family.webp",
+  "alt": "港の朝市で魚を見せてもらう（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese seaside port town morning market, fishing boats, a red-and-white lighthouse, an elderly fisherman showing fresh fish on ice. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "port-walk-friends",
+  "file": "media/flyer/combo/port-walk-friends.webp",
+  "alt": "港の朝市で魚を見せてもらう（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese seaside port town morning market, fishing boats, a red-and-white lighthouse, an elderly fisherman showing fresh fish on ice. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "port-walk-tourist",
+  "file": "media/flyer/combo/port-walk-tourist.webp",
+  "alt": "港の朝市で魚を見せてもらう（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese seaside port town morning market, fishing boats, a red-and-white lighthouse, an elderly fisherman showing fresh fish on ice. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "port-walk-visitor",
+  "file": "media/flyer/combo/port-walk-visitor.webp",
+  "alt": "港の朝市で魚を見せてもらう（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese seaside port town morning market, fishing boats, a red-and-white lighthouse, an elderly fisherman showing fresh fish on ice. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "port-walk-newcomer",
+  "file": "media/flyer/combo/port-walk-newcomer.webp",
+  "alt": "港の朝市で魚を見せてもらう（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese seaside port town morning market, fishing boats, a red-and-white lighthouse, an elderly fisherman showing fresh fish on ice. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "port-food-family",
+  "file": "media/flyer/combo/port-food-family.webp",
+  "alt": "港の市場で氷の上にならぶ魚（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese harbor fish market with fresh seasonal fish on ice, a fisherman explaining how to cook them. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "port-food-friends",
+  "file": "media/flyer/combo/port-food-friends.webp",
+  "alt": "港の市場で氷の上にならぶ魚（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese harbor fish market with fresh seasonal fish on ice, a fisherman explaining how to cook them. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "port-food-tourist",
+  "file": "media/flyer/combo/port-food-tourist.webp",
+  "alt": "港の市場で氷の上にならぶ魚（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese harbor fish market with fresh seasonal fish on ice, a fisherman explaining how to cook them. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "port-food-visitor",
+  "file": "media/flyer/combo/port-food-visitor.webp",
+  "alt": "港の市場で氷の上にならぶ魚（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese harbor fish market with fresh seasonal fish on ice, a fisherman explaining how to cook them. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "port-food-newcomer",
+  "file": "media/flyer/combo/port-food-newcomer.webp",
+  "alt": "港の市場で氷の上にならぶ魚（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese harbor fish market with fresh seasonal fish on ice, a fisherman explaining how to cook them. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "port-craft-family",
+  "file": "media/flyer/combo/port-craft-family.webp",
+  "alt": "港で漁網を直す手元（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese fishing port workshop, an old fisherman repairing a fishing net with skilled hands, nets and floats around. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "port-craft-friends",
+  "file": "media/flyer/combo/port-craft-friends.webp",
+  "alt": "港で漁網を直す手元（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese fishing port workshop, an old fisherman repairing a fishing net with skilled hands, nets and floats around. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "port-craft-tourist",
+  "file": "media/flyer/combo/port-craft-tourist.webp",
+  "alt": "港で漁網を直す手元（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese fishing port workshop, an old fisherman repairing a fishing net with skilled hands, nets and floats around. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "port-craft-visitor",
+  "file": "media/flyer/combo/port-craft-visitor.webp",
+  "alt": "港で漁網を直す手元（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese fishing port workshop, an old fisherman repairing a fishing net with skilled hands, nets and floats around. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "port-craft-newcomer",
+  "file": "media/flyer/combo/port-craft-newcomer.webp",
+  "alt": "港で漁網を直す手元（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese fishing port workshop, an old fisherman repairing a fishing net with skilled hands, nets and floats around. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "port-nature-family",
+  "file": "media/flyer/combo/port-nature-family.webp",
+  "alt": "朝日の海と島（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a calm Japanese harbor at sunrise, small islands on the sea, golden light on the water. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "port-nature-friends",
+  "file": "media/flyer/combo/port-nature-friends.webp",
+  "alt": "朝日の海と島（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a calm Japanese harbor at sunrise, small islands on the sea, golden light on the water. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "port-nature-tourist",
+  "file": "media/flyer/combo/port-nature-tourist.webp",
+  "alt": "朝日の海と島（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a calm Japanese harbor at sunrise, small islands on the sea, golden light on the water. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "port-nature-visitor",
+  "file": "media/flyer/combo/port-nature-visitor.webp",
+  "alt": "朝日の海と島（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a calm Japanese harbor at sunrise, small islands on the sea, golden light on the water. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "port-nature-newcomer",
+  "file": "media/flyer/combo/port-nature-newcomer.webp",
+  "alt": "朝日の海と島（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a calm Japanese harbor at sunrise, small islands on the sea, golden light on the water. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "port-festival-family",
+  "file": "media/flyer/combo/port-festival-family.webp",
+  "alt": "大漁旗をつけた船がならぶ港（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese port festival, fishing boats decorated with colorful big-catch flags (tairyo-bata) sailing around the harbor. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "port-festival-friends",
+  "file": "media/flyer/combo/port-festival-friends.webp",
+  "alt": "大漁旗をつけた船がならぶ港（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese port festival, fishing boats decorated with colorful big-catch flags (tairyo-bata) sailing around the harbor. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "port-festival-tourist",
+  "file": "media/flyer/combo/port-festival-tourist.webp",
+  "alt": "大漁旗をつけた船がならぶ港（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese port festival, fishing boats decorated with colorful big-catch flags (tairyo-bata) sailing around the harbor. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "port-festival-visitor",
+  "file": "media/flyer/combo/port-festival-visitor.webp",
+  "alt": "大漁旗をつけた船がならぶ港（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese port festival, fishing boats decorated with colorful big-catch flags (tairyo-bata) sailing around the harbor. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "port-festival-newcomer",
+  "file": "media/flyer/combo/port-festival-newcomer.webp",
+  "alt": "大漁旗をつけた船がならぶ港（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a Japanese port festival, fishing boats decorated with colorful big-catch flags (tairyo-bata) sailing around the harbor. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "satoyama-walk-family",
+  "file": "media/flyer/combo/satoyama-walk-family.webp",
+  "alt": "里山の川辺で白いサギを見つける（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese satoyama path along a clear stream with a stone bridge, a white egret standing in the shallows. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "satoyama-walk-friends",
+  "file": "media/flyer/combo/satoyama-walk-friends.webp",
+  "alt": "里山の川辺で白いサギを見つける（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese satoyama path along a clear stream with a stone bridge, a white egret standing in the shallows. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "satoyama-walk-tourist",
+  "file": "media/flyer/combo/satoyama-walk-tourist.webp",
+  "alt": "里山の川辺で白いサギを見つける（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese satoyama path along a clear stream with a stone bridge, a white egret standing in the shallows. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "satoyama-walk-visitor",
+  "file": "media/flyer/combo/satoyama-walk-visitor.webp",
+  "alt": "里山の川辺で白いサギを見つける（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese satoyama path along a clear stream with a stone bridge, a white egret standing in the shallows. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "satoyama-walk-newcomer",
+  "file": "media/flyer/combo/satoyama-walk-newcomer.webp",
+  "alt": "里山の川辺で白いサギを見つける（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese satoyama path along a clear stream with a stone bridge, a white egret standing in the shallows. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "satoyama-food-family",
+  "file": "media/flyer/combo/satoyama-food-family.webp",
+  "alt": "里山の直売所にならぶ野菜（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese farm stand with fresh vegetables, persimmons and sweet potatoes, a farmer smiling, rice terraces behind. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "satoyama-food-friends",
+  "file": "media/flyer/combo/satoyama-food-friends.webp",
+  "alt": "里山の直売所にならぶ野菜（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese farm stand with fresh vegetables, persimmons and sweet potatoes, a farmer smiling, rice terraces behind. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "satoyama-food-tourist",
+  "file": "media/flyer/combo/satoyama-food-tourist.webp",
+  "alt": "里山の直売所にならぶ野菜（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese farm stand with fresh vegetables, persimmons and sweet potatoes, a farmer smiling, rice terraces behind. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "satoyama-food-visitor",
+  "file": "media/flyer/combo/satoyama-food-visitor.webp",
+  "alt": "里山の直売所にならぶ野菜（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese farm stand with fresh vegetables, persimmons and sweet potatoes, a farmer smiling, rice terraces behind. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "satoyama-food-newcomer",
+  "file": "media/flyer/combo/satoyama-food-newcomer.webp",
+  "alt": "里山の直売所にならぶ野菜（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese farm stand with fresh vegetables, persimmons and sweet potatoes, a farmer smiling, rice terraces behind. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "satoyama-craft-family",
+  "file": "media/flyer/combo/satoyama-craft-family.webp",
+  "alt": "竹かごを編む手元（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese bamboo craft workshop, a craftsperson weaving a bamboo basket, split bamboo strips around. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "satoyama-craft-friends",
+  "file": "media/flyer/combo/satoyama-craft-friends.webp",
+  "alt": "竹かごを編む手元（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese bamboo craft workshop, a craftsperson weaving a bamboo basket, split bamboo strips around. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "satoyama-craft-tourist",
+  "file": "media/flyer/combo/satoyama-craft-tourist.webp",
+  "alt": "竹かごを編む手元（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese bamboo craft workshop, a craftsperson weaving a bamboo basket, split bamboo strips around. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "satoyama-craft-visitor",
+  "file": "media/flyer/combo/satoyama-craft-visitor.webp",
+  "alt": "竹かごを編む手元（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese bamboo craft workshop, a craftsperson weaving a bamboo basket, split bamboo strips around. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "satoyama-craft-newcomer",
+  "file": "media/flyer/combo/satoyama-craft-newcomer.webp",
+  "alt": "竹かごを編む手元（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: a rural Japanese bamboo craft workshop, a craftsperson weaving a bamboo basket, split bamboo strips around. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "satoyama-nature-family",
+  "file": "media/flyer/combo/satoyama-nature-family.webp",
+  "alt": "山あいの棚田と家なみ（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: misty terraced rice fields on a mountainside with old Japanese farmhouses, morning light. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "satoyama-nature-friends",
+  "file": "media/flyer/combo/satoyama-nature-friends.webp",
+  "alt": "山あいの棚田と家なみ（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: misty terraced rice fields on a mountainside with old Japanese farmhouses, morning light. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "satoyama-nature-tourist",
+  "file": "media/flyer/combo/satoyama-nature-tourist.webp",
+  "alt": "山あいの棚田と家なみ（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: misty terraced rice fields on a mountainside with old Japanese farmhouses, morning light. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "satoyama-nature-visitor",
+  "file": "media/flyer/combo/satoyama-nature-visitor.webp",
+  "alt": "山あいの棚田と家なみ（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: misty terraced rice fields on a mountainside with old Japanese farmhouses, morning light. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "satoyama-nature-newcomer",
+  "file": "media/flyer/combo/satoyama-nature-newcomer.webp",
+  "alt": "山あいの棚田と家なみ（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: misty terraced rice fields on a mountainside with old Japanese farmhouses, morning light. People: a junior high school student guiding two younger new students in school uniforms."
+ },
+ {
+  "key": "satoyama-festival-family",
+  "file": "media/flyer/combo/satoyama-festival-family.webp",
+  "alt": "石段にちょうちんが灯る秋の神社（親子）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: an autumn village festival at a Japanese shrine, stone steps lit by paper lanterns, red maple leaves. People: a mother and her elementary-school daughter exploring together."
+ },
+ {
+  "key": "satoyama-festival-friends",
+  "file": "media/flyer/combo/satoyama-festival-friends.webp",
+  "alt": "石段にちょうちんが灯る秋の神社（友だち）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: an autumn village festival at a Japanese shrine, stone steps lit by paper lanterns, red maple leaves. People: three elementary-school friends (about 11 years old) with notebooks exploring together."
+ },
+ {
+  "key": "satoyama-festival-tourist",
+  "file": "media/flyer/combo/satoyama-festival-tourist.webp",
+  "alt": "石段にちょうちんが灯る秋の神社（観光客）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: an autumn village festival at a Japanese shrine, stone steps lit by paper lanterns, red maple leaves. People: a Japanese adult tourist couple with a camera enjoying the visit."
+ },
+ {
+  "key": "satoyama-festival-visitor",
+  "file": "media/flyer/combo/satoyama-festival-visitor.webp",
+  "alt": "石段にちょうちんが灯る秋の神社（海外の方）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: an autumn village festival at a Japanese shrine, stone steps lit by paper lanterns, red maple leaves. People: two foreign travelers from overseas with backpacks and a map, greeting a local person."
+ },
+ {
+  "key": "satoyama-festival-newcomer",
+  "file": "media/flyer/combo/satoyama-festival-newcomer.webp",
+  "alt": "石段にちょうちんが灯る秋の神社（新入生）",
+  "prompt": "Warm watercolor anime-style illustration, Japanese children's picture book look, soft pastel colors, clean lines, bright and friendly mood, wide 2:1 composition with people in the foreground and the scenery behind. Fictional place and fictional people. No text, no signs with letters, no logos. Scene: an autumn village festival at a Japanese shrine, stone steps lit by paper lanterns, red maple leaves. People: a junior high school student guiding two younger new students in school uniforms."
+ }
+]

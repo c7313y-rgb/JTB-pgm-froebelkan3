@@ -48,63 +48,49 @@
   const DEFAULT = { region: 'shotengai', audience: 'family', question: 0, fact: 'walk', title: 0, message: 0, source: 0 };
   const FIELDS = ['region', 'audience', 'question', 'fact', 'title', 'message', 'source'];
   const LABELS = { region: '地域・テーマ', audience: '届けたい相手', question: '地域の人に聞きたいこと', fact: '確かめた情報・伝えたい魅力', title: 'チラシの見出し', message: '読んだ人に伝えたいメッセージ', source: '出典・確認した相手と日付' };
-  const LIMIT = { region: 60, audience: 100, question: 500, fact: 600, title: 80, message: 400, source: 180 };
 
   const reg = s => REGIONS.find(r => r[0] === s.region) || REGIONS[0];
   const chm = s => CHARMS.find(c => c[0] === s.fact) || CHARMS[0];
   const aud = s => AUDS.find(a => a[0] === s.audience) || AUDS[0];
 
 
-  // 自由記入中は直前に選んだテーマ・魅力・相手に合う画像を使う。
+  // すべて選択制。画像は「地域・テーマ × 伝えたい魅力 × 届けたい相手」の組み合わせで決まる。
   const choices = {region: REGIONS, fact: CHARMS, audience: AUDS};
   const questionLabels = {
     walk: ['好きな場所', '時間帯', '昔と今'], food: ['おすすめ', '食べ方', '材料'],
     craft: ['きっかけ', '難しさ', '続ける工夫'], nature: ['見ごろ', '保全活動', '昔と今'],
     festival: ['始まり', '準備', '楽しみ方']
   };
+  const valid = (f, x) => choices[f] ? choices[f].some(row => row[0] === x) : [0, 1, 2].includes(x);
   function normalize(state = {}) {
-    const sel = {}, custom = {}, last = {};
+    const sel = {};
     for (const f of FIELDS) {
-      const v = state.sel?.[f];
-      const valid = x => choices[f] ? choices[f].some(row => row[0] === x) : [0, 1, 2].includes(x);
-      sel[f] = v === 'custom' || valid(v) ? v : DEFAULT[f];
-      if (typeof state.custom?.[f] === 'string') custom[f] = state.custom[f].slice(0, LIMIT[f]);
-      if (choices[f]) {
-        const previous = state.last?.[f] ?? (f === 'region' ? state._lastRegion : state._lastFact);
-        last[f] = valid(v) ? v : valid(previous) ? previous : DEFAULT[f];
-      }
+      const v = state.sel?.[f], previous = state.last?.[f];
+      // 旧版の「自分で書く」(custom) は、直前に選んでいたタブか初期値に戻す。
+      sel[f] = valid(f, v) ? v : valid(f, previous) ? previous : DEFAULT[f];
     }
-    return {sel, custom, last};
+    return {sel, last: {region: sel.region, fact: sel.fact, audience: sel.audience}};
   }
 
   function migrate(data = {}) {
     if (data.sel) return normalize(data);
-    const sel = {}, custom = {};
-    if (data.tags) {
-      sel.region = data.tags.stage;
-      sel.fact = data.tags.charm;
-      sel.audience = data.tags.audience;
-    }
-    // 旧版で保存した自由記入を引き継ぐ。初期例のままならタブで開始する。
-    const examples = {
-      region:'わたしたちのまち', title:'まちの「いいね」を、見つけよう。', audience:'地域の小学生とその家族',
-      fact:'商店街には、地域の人に長く親しまれているお店があります。',
-      message:'お店の人に、おすすめと大切にしていることを聞いてみよう。',
-      source:'例：お店の方への聞き取り（実施日を記入）', question:'お店を続けるうえで、大切にしていることは何ですか？'
-    };
-    for (const f of FIELDS) {
-      const v = f === 'fact' && data.body ? data.body : data[f];
-      if (typeof v === 'string' && v.trim() && v !== examples[f]) {
-        custom[f] = v;
-        sel[f] = 'custom';
-      }
-    }
-    return normalize({sel, custom, last: {region: data.tags?.stage, fact: data.tags?.charm, audience: data.tags?.audience}});
+    const last = {region: data.tags?.stage, fact: data.tags?.charm, audience: data.tags?.audience};
+    return normalize({sel: {...last}, last});
   }
 
-  function options({last, sel, custom}) {
+  // 画像テーブル（flyer-images.js）。全組み合わせに、予め用意した画像を1枚ずつ割り当てる。
+  function imageFor(last) {
+    const key = `${last.region}-${last.fact}-${last.audience}`;
+    const table = window.AIBO_FLYER_IMAGES || {};
+    if (table[key]) return {key, ...table[key]};
+    const walk = last.fact === 'walk', family = ['family', 'tourist'].includes(last.audience);
+    const scene = `${last.region}-${last.fact}`;
+    return {key, src: `media/flyer/${walk ? `${scene}-${family ? 'family' : 'friends'}.webp` : `${scene}.jpg`}`, alt: ALT[scene]};
+  }
+
+  function options({last}) {
     const r = reg(last), c = chm(last), a = aud(last);
-    const place = sel.region === 'custom' && custom.region?.trim() || r[2];
+    const place = r[2];
     const trio = (labels, texts) => labels.map((label, i) => [i, label, texts[i]]);
     return {
       region: REGIONS.map(([id, name]) => [id, name, name]),
@@ -122,14 +108,11 @@
   }
 
   function output(state, base = '') {
-    const st = normalize(state), opts = options(st), {sel, custom, last} = st;
-    const text = f => sel[f] === 'custom' ? custom[f]?.trim() || '' : opts[f].find(x => x[0] === sel[f])[2];
-    const key = `${last.region}-${last.fact}`, walk = last.fact === 'walk';
-    const family = ['family','tourist'].includes(last.audience);
-    const file = walk ? `${key}-${family ? 'family' : 'friends'}.webp` : `${key}.jpg`;
-    const scene = ALT[key] + (walk ? family ? '親子' : '友だち' : '');
+    const st = normalize(state), opts = options(st), {sel, last} = st;
+    const text = f => opts[f].find(x => x[0] === sel[f])[2];
+    const img = imageFor(last);
     const o = {
-      key, region: last.region, image: `${base}media/flyer/${file}`, alt: `${scene}（AI生成）`,
+      key: img.key, region: last.region, image: `${base}${img.src}`, alt: `${img.alt}（AI生成）`,
       place: text('region'), charm: chm(last)[1], who: text('audience'),
       title: text('title'), body: text('fact'), cta: text('message'),
       question: text('question'), source: text('source'), en: sel.audience === 'visitor' ? EN[last.fact] : ''
@@ -155,18 +138,16 @@
   function formHtml(st, id) {
     const opts = options(st);
     return FIELDS.map(f => {
-      const options = [...opts[f], ['custom', '自分で書く']];
+      const options = opts[f];
       const prefix = `${id}-${f}`, current = st.sel[f];
       const tabs = options.map(([v, label]) => {
         const active = v === current;
         return `<button type="button" role="tab" id="${prefix}-${v}" aria-controls="${prefix}-panel"
-          class="ftab${v === 'custom' ? ' ftab-custom' : ''}" data-f="${f}" data-v="${v}"
+          class="ftab" data-f="${f}" data-v="${v}"
           aria-selected="${active}" tabindex="${active ? 0 : -1}">${esc(label)}</button>`;
       }).join('');
       const sample = options.find(([v]) => v === current)[2];
-      const panel = current === 'custom'
-        ? `<textarea class="fsel-input" data-custom="${f}" maxlength="${LIMIT[f]}" rows="2" aria-label="${LABELS[f]}（自分で書く）" placeholder="ここに自分の言葉で書きます">${esc(st.custom[f])}</textarea>`
-        : `<p class="fsel-text">${esc(sample)}</p>`;
+      const panel = `<p class="fsel-text">${esc(sample)}</p>`;
       return `<div class="fgroup" data-group="${f}">
         <p class="flabel" id="${prefix}-label">${LABELS[f]}</p>
         <div class="ftabs" role="tablist" aria-labelledby="${prefix}-label">${tabs}</div>
@@ -201,7 +182,7 @@
       const t = e.target.closest('.ftab');
       if (t) {
         const {f, v} = t.dataset;
-        const value = v !== 'custom' && typeof DEFAULT[f] === 'number' ? Number(v) : v;
+        const value = typeof DEFAULT[f] === 'number' ? Number(v) : v;
         draft = normalize({...draft, sel: {...draft.sel, [f]: value}});
         draw();
         changed();
@@ -209,13 +190,6 @@
         return;
       }
       if (!e.target.closest('[data-apply]')) return;
-      for (const input of fields.querySelectorAll('[data-custom]')) {
-        if (!input.value.trim()) {
-          hint.textContent = `「${LABELS[input.dataset.custom]}」を入力するか、タブを選んでください。`;
-          input.focus();
-          return;
-        }
-      }
       const different = JSON.stringify(output(draft)) !== JSON.stringify(output(shown));
       shown = draft;
       const o = display();
@@ -232,15 +206,6 @@
       const i = e.key === 'Home' ? 0 : e.key === 'End' ? n - 1 : (tabs.indexOf(t) + (e.key === 'ArrowRight' ? 1 : n - 1)) % n;
       tabs[i].click();
     });
-    root.addEventListener('input', e => {
-      const f = e.target.dataset.custom;
-      if (!f) return;
-      draft = {...draft, custom: {...draft.custom, [f]: e.target.value}};
-      if (f === 'region' && draft.sel.title !== 'custom') {
-        fields.querySelector('[data-group="title"] .fsel-text').textContent = output(draft).title;
-      }
-      changed();
-    });
   }
 
   function mountDemo() {
@@ -250,13 +215,13 @@
       <div class="fd-left"><h3 class="fd-h">伝えたいことを整理する</h3><div id="fd-form"></div></div>
       <div class="fd-out"><div id="fd-flyer"></div>
         <details class="fd-prompt"><summary>このチラシの「AIへのお願い」を見る</summary><pre id="fd-prompt"></pre></details>
-        <p class="fd-note">画像は「地域・テーマ」と「伝えたい魅力」で決まります。「まち歩き」では届けたい相手に合わせて親子か友だちの絵になります。自分で書く場合は、直前に選んだ画像の条件を使います。</p>
+        <p class="fd-note">イメージ画像は「地域・テーマ」×「伝えたい魅力」×「届けたい相手」の組み合わせ（全75通り）ごとに予め用意した画像から表示します。そのほかの項目は、チラシの文章に反映されます。</p>
       </div></div>`;
     mountForm(root.querySelector('#fd-form'), {
       id: 'demo', preview: root.querySelector('#fd-flyer'), prompt: root.querySelector('#fd-prompt')
     });
   }
-  window.AIBO_FLYER = {REGIONS, CHARMS, AUDS, FIELDS, DEFAULT, normalize, migrate, output, mountForm, flyerHtml};
+  window.AIBO_FLYER = {REGIONS, CHARMS, AUDS, FIELDS, DEFAULT, normalize, migrate, output, mountForm, flyerHtml, imageFor};
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountDemo);
   else mountDemo();
 })();

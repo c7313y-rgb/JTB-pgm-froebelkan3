@@ -40,7 +40,7 @@ if(moduleName==='local') {
           <label class="checkbox"><input type="checkbox" id="flyer-check" ${work.local.checked ? 'checked' : ''}><span>内容・出典・画像の権利を確認しました。</span></label>
           <div class="row"><button class="btn" id="print-flyer">印刷・PDF保存</button><button class="btn outline" id="copy-flyer-prompt">AIへのお願いをコピー</button></div>
           <details class="fd-prompt"><summary>このチラシの「AIへのお願い」を見る</summary><pre id="flyer-prompt"></pre></details>
-          <p class="fd-note">画像は地域と魅力の組み合わせで変わります。「まち歩き」では届けたい相手も反映します。自分で書く場合は直前の画像の条件を使います。画像と出典は体験用の例です。</p>
+          <p class="fd-note">イメージ画像は「地域・テーマ」×「伝えたい魅力」×「届けたい相手」の組み合わせ（全75通り）ごとに予め用意した画像から表示します。画像と出典は体験用の例です。</p>
         </div>
       </div>
     </div>`;
